@@ -3,13 +3,11 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Preloader } from "@/components/site/Preloader";
-import { SmartsuppChat } from "@/components/site/SmartsuppChat";
 import { ThemeProvider, ThemeScript } from "@/components/site/ThemeProvider";
 import { TranslatorProvider } from "@/components/site/TranslatorProvider";
 import { MaintenanceGate } from "@/components/site/MaintenanceGate";
 import { getPublicConfig } from "@/lib/site-config";
 import { getSettings } from "@/lib/settings";
-import { getLiveChatConfig } from "@/lib/live-chat";
 import { LANGUAGES } from "@/lib/languages";
 import { SEO_BANNER, SITE_URL, SOCIAL_BANNER, absoluteUrl, DEFAULT_KEYWORDS } from "@/lib/seo";
 
@@ -80,10 +78,9 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [config, settings, chatConfig] = await Promise.all([
+  const [config, settings] = await Promise.all([
     getPublicConfig().catch(() => null),
     getSettings().catch(() => ({}) as Record<string, string>),
-    getLiveChatConfig().catch(() => undefined),
   ]);
   const disabled = new Set(
     (settings.disabled_languages || "")
@@ -123,7 +120,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               companyName={config?.companyName || "Recoverly"}
               logo={config?.favicon || "/brand/recoverly-favicon.png"}
             />
-            <SmartsuppChat config={chatConfig} />
           </TranslatorProvider>
         </ThemeProvider>
       </body>

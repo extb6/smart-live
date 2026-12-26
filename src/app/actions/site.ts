@@ -255,22 +255,6 @@ export async function saveTelegramSettingsAction(_prev: ActionState, formData: F
   return { success: "Telegram announcement settings saved." };
 }
 
-export async function saveLiveChatSettingsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  await requireAdmin();
-  const provider = String(formData.get("live_chat_provider") || "smartsupp");
-  if (!["smartsupp", "custom", "none"].includes(provider)) return { error: "Choose a valid live chat provider." };
-  const widgetCode = String(formData.get("live_chat_widget_code") || "").slice(0, 40_000);
-  await setSetting("live_chat_enabled", formData.get("live_chat_enabled") === "on" ? "true" : "false");
-  await setSetting("live_chat_provider", provider);
-  await setSetting("live_chat_smartsupp_key", String(formData.get("live_chat_smartsupp_key") || "").trim().slice(0, 120));
-  await setSetting("live_chat_widget_code", widgetCode);
-  await setSetting("live_chat_show_public", formData.get("live_chat_show_public") === "on" ? "true" : "false");
-  await setSetting("live_chat_show_app", formData.get("live_chat_show_app") === "on" ? "true" : "false");
-  revalidatePath("/", "layout");
-  revalidatePath("/admin/live-chat");
-  return { success: "Live chat widget settings saved and applied across the site." };
-}
-
 export async function saveEarnSettingsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
   await setSetting("mining_enabled", formData.get("mining_enabled") === "on" ? "true" : "false");

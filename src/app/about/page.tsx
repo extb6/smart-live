@@ -63,7 +63,7 @@ const VALUES = [
   {
     icon: HeartHandshake,
     title: "Client obsession",
-    body: "A human support team on live chat, email and tickets — around the clock, on every page.",
+    body: "A human support team on email and tickets — around the clock.",
   },
 ];
 

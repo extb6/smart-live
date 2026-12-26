@@ -164,7 +164,7 @@ export default async function RecoveryPage() {
         <div className="neon-card py-12 text-center">
           <RotateCcw className="mx-auto h-8 w-8 text-slate-600" />
           <p className="mt-3 text-sm text-slate-300">Fund recovery requests are temporarily unavailable.</p>
-          <p className="mt-1 text-xs text-slate-500">Please check back later or contact support via live chat.</p>
+          <p className="mt-1 text-xs text-slate-500">Please check back later or contact support via a help ticket or email.</p>
         </div>
       ) : (
         <>

@@ -142,12 +142,12 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   kyc_instructions:
     "Verify your identity with a government-issued photo ID and a selfie before trading, mining, staking or withdrawing. Most submissions are reviewed within 24 hours.",
 
-  // Crypto earning + live chat widget
+  // Crypto earning settings
   mining_enabled: "true",
   staking_enabled: "true",
-  live_chat_enabled: "true",
-  live_chat_provider: "smartsupp",
-  live_chat_smartsupp_key: "a00ef1103359347c4d5dc5806dba49021896fae7",
+  live_chat_enabled: "false",
+  live_chat_provider: "none",
+  live_chat_smartsupp_key: "",
   live_chat_widget_code: "",
   live_chat_show_public: "true",
   live_chat_show_app: "true",
@@ -1095,7 +1095,7 @@ async function initSchema(): Promise<void> {
         { question: "How do referrals and bonuses work?", category: "Referrals", answer: "Share your referral code. When someone joins with your code you earn referral commission, climb loyalty levels and unlock named loyalty bonuses. Bonuses can be transferred to your available balance." },
         { question: "How do I withdraw my funds?", category: "Wallet", answer: "Open Withdrawals from your dashboard, choose a payout method, enter the amount and destination details, and submit. You can track the status and history in the same page." },
         { question: "Is my account secure?", category: "Security", answer: "Sessions use signed HTTP-only cookies, passwords are hashed, and every sensitive change triggers a notification and email alert. Enable KYC and use a strong unique password for extra protection." },
-        { question: "How do I contact support?", category: "Support", answer: "Use the Help & Support page to open a ticket. Our team replies in your notifications and by email, and live chat is available on every page." },
+        { question: "How do I contact support?", category: "Support", answer: "Use the Help & Support page to open a ticket. Our team replies in your notifications and by email." },
       ];
       for (let i = 0; i < faqs.length; i += 1) {
         const f = faqs[i];

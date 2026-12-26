@@ -177,7 +177,6 @@ export const DEFAULT_ADMIN_MENU: MenuNode[] = [
       { id: "admin-settings-general", label: "General Settings", href: "/admin/general", icon: "SlidersHorizontal", visible: true },
       { id: "admin-settings-fees", label: "Fees & Limits", href: "/admin/settings", icon: "Settings", visible: true },
       { id: "admin-settings-controls", label: "User-End Controls", href: "/admin/controls", icon: "ShieldCheck", visible: true },
-      { id: "admin-settings-livechat", label: "Live Chat Widget", href: "/admin/live-chat", icon: "MessageSquare", visible: true },
       { id: "admin-settings-menus", label: "Menu Settings", href: "/admin/menus", icon: "ListTree", visible: true },
     ],
   },

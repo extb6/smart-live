@@ -38,7 +38,6 @@ export function CookieBanner({
     }
   }, [enabled]);
 
-  // Keep the Smartsupp launcher clear of the banner on small screens.
   useEffect(() => {
     if (!show) return;
     const panel = panelRef.current;

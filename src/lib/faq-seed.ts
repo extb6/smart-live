@@ -22,7 +22,7 @@ export const EXTRA_FAQS: FaqSeed[] = [
   },
   {
     question: "I forgot my password. How do I regain access to my account?",
-    answer: "For security, password resets are handled by our support team. Open live chat or a support ticket from the sign-in help page and confirm your account details. Once verified, support resets the password and you are notified by email and in-app; sign in and change it again from Settings → Security.",
+    answer: "For security, password resets are handled by our support team. Open a support ticket from the sign-in help page and confirm your account details. Once verified, support resets the password and you are notified by email and in-app; sign in and change it again from Settings → Security.",
     category: "Account & security",
   },
   {
@@ -37,7 +37,7 @@ export const EXTRA_FAQS: FaqSeed[] = [
   },
   {
     question: "Why was my account suspended, and how can it be restored?",
-    answer: "Accounts can be suspended for security reviews, compliance checks or unusual activity. While suspended you cannot sign in. Contact support through live chat or email with your username; once the review is complete an administrator can reactivate the account and you will be notified.",
+    answer: "Accounts can be suspended for security reviews, compliance checks or unusual activity. While suspended you cannot sign in. Contact support by email with your username; once the review is complete an administrator can reactivate the account and you will be notified.",
     category: "Account & security",
   },
   {
@@ -352,7 +352,7 @@ export const EXTRA_FAQS: FaqSeed[] = [
   // Support & technical
   {
     question: "How do I contact support?",
-    answer: "Open Help & Support from the sidebar to submit a ticket, or use the live chat bubble available on every page. You can also email support@recoverly.live. Our team replies through your notifications and by email, and you can follow every ticket from the Help page.",
+    answer: "Open Help & Support from the sidebar to submit a ticket from the Help & Support page. You can also email support@recoverly.live. Our team replies through your notifications and by email, and you can follow every ticket from the Help page.",
     category: "Support",
   },
   {

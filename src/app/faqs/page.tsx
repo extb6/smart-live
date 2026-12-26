@@ -69,7 +69,7 @@ export default async function FaqsPage() {
         filterable
         hideAllLink
         title="Browse all answers"
-        subtitle="Search by keyword or category to find answers about accounts, deposits, withdrawals, plans, trade accounts, KYC, recovery, new features and troubleshooting. Can't find what you're looking for? Our live chat team is available 24/7."
+        subtitle="Search by keyword or category to find answers about accounts, deposits, withdrawals, plans, trade accounts, KYC, recovery, new features and troubleshooting. Can't find what you're looking for? Reach our support team via tickets or email."
       />
 
       <BlogSlider posts={posts} />

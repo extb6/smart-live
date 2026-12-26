@@ -116,7 +116,7 @@ export async function ExchangePage({
           <div className="mt-6 flex flex-wrap items-center gap-4 text-[11px] text-slate-500">
             <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-brand" /> Segregated wallets</span>
             <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-brand" /> Deposit proof verification</span>
-            <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-brand" /> 24/7 live chat support</span>
+            <span className="flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-brand" /> 24/7 ticket & email support</span>
           </div>
         </section>
       </main>

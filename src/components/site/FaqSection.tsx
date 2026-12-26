@@ -145,7 +145,7 @@ export function FaqSection({
             <div className="rounded-2xl border border-vx-border bg-ink-850 px-5 py-10 text-center">
               <p className="text-sm font-semibold text-white">No answers match your search.</p>
               <p className="mt-1.5 text-xs text-vx-mutedfg">
-                Try a different keyword or category, or contact our team on live chat.
+                Try a different keyword or category, or contact our team through Help & Support or email.
               </p>
               <button
                 type="button"
