@@ -101,7 +101,7 @@ export function HeroSlides({
         <h1 className="text-[2.7rem] font-black leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
           {c.heroHeading}
           <br />
-          <span className="bg-gradient-to-r from-vx-primary via-[#5ba8ff] to-vx-accent bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-vx-primary via-brand-bright to-vx-accent bg-clip-text text-transparent">
             {typed}
           </span>
           <span className="ml-1 inline-block animate-pulse font-light text-vx-primary">_</span>
@@ -143,7 +143,7 @@ export function HeroSlides({
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <Link
             href={primaryHref}
-            className="inline-flex h-12 items-center gap-2 rounded-lg bg-gradient-to-r from-vx-primary to-vx-accent px-7 text-sm font-semibold text-white shadow-[0_18px_50px_-18px_rgba(59,140,255,0.9)] transition hover:opacity-90"
+            className="inline-flex h-12 items-center gap-2 rounded-lg bg-gradient-to-r from-vx-primary to-vx-accent px-7 text-sm font-semibold text-white shadow-[0_18px_50px_-18px_rgba(16,217,140,0.8)] transition hover:opacity-90"
           >
             {c.primaryCta} <ArrowRight className="h-4 w-4" />
           </Link>

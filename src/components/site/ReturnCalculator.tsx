@@ -52,7 +52,7 @@ export function ReturnCalculator() {
               onClick={() => choosePlan(p.id)}
               className={`rounded-xl border p-3.5 text-left transition ${
                 plan.id === p.id
-                  ? "border-vx-primary bg-vx-primary/10 shadow-[0_0_0_1px_rgba(59,140,255,0.35)]"
+                  ? "border-vx-primary bg-vx-primary/10 shadow-[0_0_0_1px_rgba(16,217,140,0.35)]"
                   : "border-vx-border bg-vx-muted/40 hover:border-vx-primary/40"
               }`}
             >
@@ -123,7 +123,7 @@ export function ReturnCalculator() {
           step={50}
           value={safeAmount}
           onChange={(e) => setAmount(Number(e.target.value))}
-          className="mt-5 w-full accent-[#3b8cff]"
+          className="mt-5 w-full accent-[#10d98c]"
         />
       </div>
 

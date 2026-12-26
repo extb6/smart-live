@@ -34,7 +34,7 @@ export function TradingTerminal() {
 
   return (
     <div>
-      <div className="overflow-hidden rounded-2xl border border-vx-border bg-ink-900 shadow-[0_40px_120px_-40px_rgba(59,140,255,0.35)]">
+      <div className="overflow-hidden rounded-2xl border border-vx-border bg-ink-900 shadow-[0_40px_120px_-40px_rgba(16,217,140,0.35)]">
         <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3 sm:px-5">
           <div className="flex items-center gap-2.5">
             <span className="flex gap-1.5">
@@ -87,12 +87,12 @@ export function TradingTerminal() {
             <svg viewBox="0 0 800 240" preserveAspectRatio="none" className="h-full w-full" role="img" aria-label="BTC/USDT price chart">
               <defs>
                 <linearGradient id="vxChartArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#3b8cff" stopOpacity="0.35" />
-                  <stop offset="100%" stopColor="#3b8cff" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#10d98c" stopOpacity="0.35" />
+                  <stop offset="100%" stopColor="#10d98c" stopOpacity="0" />
                 </linearGradient>
                 <linearGradient id="vxChartLine" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#3b8cff" />
-                  <stop offset="100%" stopColor="#06b6d4" />
+                  <stop offset="0%" stopColor="#10d98c" />
+                  <stop offset="100%" stopColor="#22d3ee" />
                 </linearGradient>
               </defs>
               {[0, 60, 120, 180].map((y) => (
