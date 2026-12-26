@@ -79,7 +79,8 @@ export async function hasAdminAccount(): Promise<boolean> {
     );
     return Number(res.rows[0]?.count ?? 0) > 0;
   } catch {
-    return false;
+    // Fail closed: never open one-time admin setup when the database is unreachable.
+    return true;
   }
 }
 
