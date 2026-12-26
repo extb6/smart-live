@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 /** Canonical production origin used for canonical URLs, Open Graph and sitemaps. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.vornexchain.pro").replace(/\/+$/, "");
-export const SITE_NAME = "VornexChain";
-export const SITE_TAGLINE = "All-in-One Financial Ecosystem";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://recoverly.live").replace(/\/+$/, "");
+export const SITE_NAME = "Recoverly";
+export const SITE_TAGLINE = "Crypto Trading Exchange & Daily Yield Platform";
 export const SITE_DESCRIPTION =
-  "Trade stocks, ETFs, bonds, forex, crypto futures and commodities from one account — with institutional-grade execution, managed auto-trading plans and 24/7 support.";
+  "Recoverly is a premium crypto trading exchange with futures, margin, forex, bonds and ETF terminals, cloud mining, staking pools and daily percentage income streams.";
 
 /** 1200×630 search / Open Graph banner. */
 export const SEO_BANNER = "/seo/seo-banner.png";
@@ -15,16 +15,16 @@ export const SOCIAL_BANNER = "/seo/social-banner.png";
 export const SOCIAL_SQUARE = "/seo/social-square.png";
 
 export const DEFAULT_KEYWORDS = [
-  "VornexChain",
-  "online trading platform",
-  "stocks and ETFs",
+  "Recoverly",
+  "crypto trading exchange",
+  "crypto futures trading",
+  "margin trading",
   "forex trading",
-  "crypto futures",
-  "commodities trading",
-  "managed auto trading plans",
-  "copy trading",
-  "multi-asset investing",
-  "trade portfolio",
+  "bonds and ETFs",
+  "crypto cloud mining",
+  "crypto staking",
+  "daily percentage income",
+  "staking rewards",
 ];
 
 export function absoluteUrl(path = "/") {
@@ -34,7 +34,7 @@ export function absoluteUrl(path = "/") {
 }
 
 export type PageSeo = {
-  /** Page title. With `absoluteTitle` false (default) the root template appends "· VornexChain". */
+  /** Page title. With `absoluteTitle` false (default) the root template appends "· Recoverly". */
   title: string;
   description: string;
   /** Route path, e.g. "/plans" — becomes the canonical URL. */
@@ -109,8 +109,8 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      site: "@vornexchain",
-      creator: "@vornexchain",
+      site: "@recoverlylive",
+      creator: "@recoverlylive",
       title,
       description,
       images: [{ url: twImage, alt }],
@@ -144,7 +144,7 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
 }
 
 /** JSON-LD Organization / FinancialService entity for the site root. */
-export function organizationJsonLd(socials: { label: string; href: string }[] = [], email = "support@vornexchain.pro") {
+export function organizationJsonLd(socials: { label: string; href: string }[] = [], email = "support@recoverly.live") {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -153,9 +153,9 @@ export function organizationJsonLd(socials: { label: string; href: string }[] = 
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: absoluteUrl("/images/logo.png"),
-      width: 1597,
-      height: 338,
+      url: absoluteUrl("/brand/recoverly-logo.png"),
+      width: 2577,
+      height: 674,
     },
     image: absoluteUrl(SEO_BANNER),
     description: SITE_DESCRIPTION,
@@ -171,7 +171,7 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
-    alternateName: "Vornexchain",
+    alternateName: "Recoverly Live",
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     publisher: { "@id": `${SITE_URL}/#organization` },

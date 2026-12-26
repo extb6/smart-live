@@ -14,23 +14,24 @@ import {
 import { Logo } from "./Logo";
 
 const ECOSYSTEM = [
-  ["Stocks & ETFs", "/sectors/stocks-etfs"],
-  ["Crypto Assets", "/sectors/crypto-assets"],
-  ["Real Estate", "/sectors/real-estate"],
-  ["Fixed Income", "/sectors/fixed-income"],
-  ["Commodities", "/sectors/commodities"],
-  ["Business & Startups", "/sectors/business-startups"],
-  ["Arts & Collectibles", "/sectors/art-collectibles"],
-  ["Gaming & Esports", "/sectors/gaming-esports"],
-  ["Cash & Savings", "/sectors/cash-savings"],
-  ["Trade Portfolio", "/app/portfolio"],
+  ["Live Markets", "/markets"],
+  ["Futures Desk", "/app/trade/futures"],
+  ["Margin Desk", "/app/trade/margin"],
+  ["Forex Desk", "/app/trade/forex"],
+  ["Bonds Desk", "/app/trade/bonds"],
+  ["ETF Desk", "/app/trade/etf"],
+  ["Crypto Staking", "/staking"],
+  ["Cloud Mining", "/mining"],
+  ["Daily Income Calculator", "/calculator"],
+  ["Instant Convert", "/convert"],
 ];
 
 const GOVERNANCE = [
-  ["About Us", "/about"],
+  ["About Recoverly", "/about"],
+  ["Security", "/security"],
+  ["Fee Schedule", "/fees"],
+  ["Academy", "/academy"],
   ["Contact", "/contact"],
-  ["License & Regulation", "/license"],
-  ["Blog & Insights", "/blog"],
   ["FAQs", "/faqs"],
   ["Privacy Policy", "/privacy-policy"],
   ["Terms of Service", "/terms-and-conditions"],
@@ -49,7 +50,7 @@ const SOCIAL_ICONS: Record<string, LucideIcon> = {
 };
 
 export function Footer({
-  companyName = "VornexChain",
+  companyName = "Recoverly",
   logo,
   description,
   socials = [],
@@ -69,7 +70,7 @@ export function Footer({
             <Logo size="lg" src={logo} name={companyName} />
             <p className="mt-4 max-w-md text-xs leading-relaxed text-slate-500">
               {description ||
-                "One account for multi-asset trading, managed auto trading plans and SpotGride strategies — built for speed, security and transparency."}
+                "One account for multi-asset trading, managed auto trading plans and Recoverly strategies — built for speed, security and transparency."}
             </p>
           </div>
           {(socials.length > 0 || email) && (

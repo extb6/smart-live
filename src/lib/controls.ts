@@ -39,7 +39,7 @@ export async function getControls(): Promise<PlatformControls> {
     transfers_enabled: s.transfers_enabled !== "false",
     referrals_enabled: s.referrals_enabled !== "false",
     announcement: s.announcement || "",
-    support_email: s.support_email || "support@vornexchain.pro",
+    support_email: s.support_email || "support@recoverly.live",
   };
 }
 

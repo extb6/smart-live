@@ -37,15 +37,15 @@ export default async function AdminGeneralPage() {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="label">Company name</span>
-              <input name="company_name" required defaultValue={s.company_name || "VornexChain"} className="input" />
+              <input name="company_name" required defaultValue={s.company_name || "Recoverly"} className="input" />
             </label>
             <label className="block">
               <span className="label">Company title (browser tab)</span>
-              <input name="company_title" defaultValue={s.company_title || ""} className="input" placeholder="VornexChain - All-in-One Financial Ecosystem" />
+              <input name="company_title" defaultValue={s.company_title || ""} className="input" placeholder="Recoverly - All-in-One Financial Ecosystem" />
             </label>
             <label className="block">
               <span className="label">Home URL</span>
-              <input name="company_home_url" defaultValue={s.company_home_url || "https://vornexchain.pro"} className="input" placeholder="https://example.com" />
+              <input name="company_home_url" defaultValue={s.company_home_url || "https://recoverly.live"} className="input" placeholder="https://example.com" />
             </label>
             <label className="block">
               <span className="label">Timezone</span>

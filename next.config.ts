@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
           { key: "Content-Type", value: "application/vnd.android.package-archive" },
           {
             key: "Content-Disposition",
-            value: 'attachment; filename="VornexChain-Android.apk"',
+            value: 'attachment; filename="Recoverly-Android.apk"',
           },
           { key: "Cache-Control", value: "public, max-age=3600, must-revalidate" },
         ],

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { AlertCircle, CheckCircle2, Info, Plus } from "lucide-react";
+import { AlertCircle, CheckCircle2, ImagePlus, Info, Loader2, Plus, UploadCloud } from "lucide-react";
 import { createDepositAction, type ActionState } from "@/app/actions/wallet";
 import { SubmitButton } from "@/components/app/SubmitButton";
 import { CopyButton } from "@/components/app/CopyButton";
@@ -23,9 +23,36 @@ export type UserMethodOption = {
 export function DepositForm({ methods }: { methods: UserMethodOption[] }) {
   const [state, formAction] = useActionState<ActionState, FormData>(createDepositAction, {});
   const [slug, setSlug] = useState(methods[0]?.slug ?? "");
+  const [proofUrl, setProofUrl] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
   const selected = methods.find((m) => m.slug === slug) ?? methods[0];
   const min = selected?.min_amount ?? 10;
   const feePct = selected?.fee_pct ?? 0;
+
+  async function handleProofChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadError("");
+    setProofUrl("");
+    if (file.size > 4 * 1024 * 1024) {
+      setUploadError("Proof image must be under 4 MB.");
+      return;
+    }
+    setUploading(true);
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Upload failed");
+      setProofUrl(data.url);
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : "Could not upload payment proof.");
+    } finally {
+      setUploading(false);
+    }
+  }
 
   if (methods.length === 0) {
     return (
@@ -37,6 +64,7 @@ export function DepositForm({ methods }: { methods: UserMethodOption[] }) {
 
   return (
     <form action={formAction} className="space-y-4">
+      <input type="hidden" name="proof_url" value={proofUrl} />
       <label className="block">
         <span className="label">Deposit method</span>
         <select
@@ -55,7 +83,7 @@ export function DepositForm({ methods }: { methods: UserMethodOption[] }) {
       </label>
 
       {selected && (
-        <div className="rounded-xl border border-brand/20 bg-brand/[0.06] p-3.5">
+        <div className="rounded-xl border border-brand/25 bg-brand/[0.06] p-3.5">
           <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-bright">
             {selected.name} details
           </p>
@@ -111,6 +139,29 @@ export function DepositForm({ methods }: { methods: UserMethodOption[] }) {
         </p>
       </label>
 
+      <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
+        <span className="label flex items-center gap-1.5">
+          <UploadCloud className="h-3.5 w-3.5 text-brand-bright" /> Payment proof (required)
+        </span>
+        <p className="mb-2.5 text-[11px] leading-relaxed text-slate-500">
+          Upload a screenshot or receipt of your transfer before submitting the deposit request.
+        </p>
+        <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-brand/40 bg-brand/[0.04] px-3 py-3 text-xs font-medium text-brand-bright transition hover:bg-brand/[0.09]">
+          {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
+          {uploading ? "Uploading proof..." : proofUrl ? "Replace proof image" : "Choose proof image"}
+          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={handleProofChange} className="hidden" />
+        </label>
+        {proofUrl && (
+          <div className="mt-3 flex items-center gap-3 rounded-lg border border-brand/25 bg-black/30 p-2">
+            <img src={proofUrl} alt="Deposit proof preview" className="h-14 w-14 rounded-md object-cover" />
+            <span className="flex items-center gap-1.5 text-[11px] text-brand-bright">
+              <CheckCircle2 className="h-3.5 w-3.5" /> Proof attached and ready
+            </span>
+          </div>
+        )}
+        {uploadError && <p className="mt-2 text-[11px] text-neon-red">{uploadError}</p>}
+      </div>
+
       {state.error && (
         <p className="flex items-start gap-2 rounded-lg border border-neon-red/30 bg-neon-red/10 px-3 py-2 text-xs text-neon-red">
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {state.error}
@@ -122,8 +173,8 @@ export function DepositForm({ methods }: { methods: UserMethodOption[] }) {
         </p>
       )}
 
-      <SubmitButton className="btn-primary w-full" pendingText="Creating deposit...">
-        <Plus className="h-4 w-4" /> Create deposit
+      <SubmitButton className="btn-primary w-full" pendingText="Creating deposit..." disabled={!proofUrl || uploading}>
+        <Plus className="h-4 w-4" /> Submit deposit with proof
       </SubmitButton>
     </form>
   );

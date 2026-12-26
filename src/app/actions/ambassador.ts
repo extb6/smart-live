@@ -16,7 +16,7 @@ export async function submitAmbassadorRequestAction(_prev: ActionState, formData
   const blocked = await kycBlockMessage(user, "ambassador");
   if (blocked) return { error: "Complete KYC verification before applying to become an Ambassador." };
   if (user.kyc_status !== "verified") return { error: "Only KYC-verified users can apply to become an Ambassador." };
-  if (user.ambassador_status === "ambassador") return { error: "You are already a VornexChain Ambassador." };
+  if (user.ambassador_status === "ambassador") return { error: "You are already a Recoverly Ambassador." };
 
   const existing = await sql<{ id: number; status: string }>(
     "SELECT id, status FROM ambassador_requests WHERE user_id = $1 ORDER BY created_at DESC LIMIT 1",
@@ -158,7 +158,7 @@ export async function setAmbassadorStatusAction(formData: FormData): Promise<voi
       link: "/app/ambassador",
       email: {
         event: "ambassador_approved",
-        headline: "You are now a VornexChain Ambassador.",
+        headline: "You are now a Recoverly Ambassador.",
       },
     });
   } else {

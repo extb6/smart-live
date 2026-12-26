@@ -10,7 +10,7 @@ import { getActiveQuotes } from "@/lib/quotes";
 
 export const metadata = pageMetadata({
   title: "Live Markets",
-  description: "Follow live quotes for stocks, ETFs, bonds, commodities, forex and crypto markets on VornexChain.",
+  description: "Follow live quotes for stocks, ETFs, bonds, commodities, forex and crypto markets on Recoverly.",
   path: "/markets",
   keywords: ["live markets", "stock quotes", "forex rates", "crypto prices", "commodities"],
 });

@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const sector = getSector(slug);
-  if (!sector) return pageMetadata({ title: "Trade Sector", description: "Explore VornexChain trade sectors.", path: "/sectors", noIndex: true });
+  if (!sector) return pageMetadata({ title: "Trade Sector", description: "Explore Recoverly trade sectors.", path: "/sectors", noIndex: true });
   return pageMetadata({
     title: `${sector.name} — Trade Sector`,
     description: sector.short,
@@ -58,9 +58,9 @@ export default async function SectorDetailPage({ params }: { params: Promise<{ s
             "@type": "Service",
             name: `${sector.name} Trading`,
             description: sector.short,
-            provider: { "@type": "Organization", name: "VornexChain", url: "https://www.vornexchain.pro" },
+            provider: { "@type": "Organization", name: "Recoverly", url: "https://recoverly.live" },
             areaServed: "Worldwide",
-            url: `https://www.vornexchain.pro/sectors/${slug}`,
+            url: `https://recoverly.live/sectors/${slug}`,
           },
         ]}
       />

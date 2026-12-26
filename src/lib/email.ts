@@ -40,7 +40,7 @@ export function getBaseUrl(): string {
   // and embedded images (logo, referral banner).
   const env = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (env) return env.startsWith("http") ? env.replace(/\/$/, "") : `https://${env}`;
-  return "https://www.vornexchain.pro";
+  return "https://recoverly.live";
 }
 
 function logEmail(input: {
@@ -228,7 +228,7 @@ export async function sendEventEmail(input: SendEmailInput): Promise<string> {
 
     const baseUrl = getBaseUrl();
     const meta = EMAIL_EVENTS[input.event];
-    const subject = input.subject || `${meta.label} · VornexChain`;
+    const subject = input.subject || `${meta.label} · Recoverly`;
 
     // Enrich member emails with the live referral promotion and, for the welcome
     // email, company highlights + starter plans that link to the plans page.
@@ -256,10 +256,10 @@ export async function sendEventEmail(input: SendEmailInput): Promise<string> {
     const html = renderEmailHtml(renderInput);
     const text = renderEmailText(renderInput);
 
-    const fromName = settings.email_from_name || "VornexChain";
-    const fromEmail = settings.email_from || "no-reply@vornexchain.pro";
+    const fromName = settings.email_from_name || "Recoverly";
+    const fromEmail = settings.email_from || "no-reply@recoverly.live";
     const from = `${fromName} <${fromEmail}>`;
-    const replyTo = settings.support_email || "support@vornexchain.pro";
+    const replyTo = settings.support_email || "support@recoverly.live";
 
     const resendKey = process.env.RESEND_API_KEY || settings.resend_api_key || "";
     const smtpHost = process.env.SMTP_HOST || settings.smtp_host || "";
@@ -349,7 +349,7 @@ export async function sendUserEmail(
 export async function sendAdminEmail(
   input: Omit<SendEmailInput, "to" | "userId">,
 ): Promise<string> {
-  const settings = await getSettings().catch(() => ({ admin_email: "admin@vornexchain.pro" }));
-  const to = process.env.ADMIN_EMAIL || settings.admin_email || "admin@vornexchain.pro";
+  const settings = await getSettings().catch(() => ({ admin_email: "admin@recoverly.live" }));
+  const to = process.env.ADMIN_EMAIL || settings.admin_email || "admin@recoverly.live";
   return sendEventEmail({ ...input, to, name: input.name ?? "Operations Team" });
 }

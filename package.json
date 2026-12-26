@@ -1,8 +1,8 @@
 {
-  "name": "vornexchain",
+  "name": "recoverly",
   "version": "2.0.0",
   "private": true,
-  "description": "VornexChain — all-in-one financial ecosystem for multi-asset trading, managed plans and portfolio tools (Next.js + Neon Postgres)",
+  "description": "Recoverly — crypto trading exchange with futures, margin, forex, bonds & ETF desks, cloud mining, staking and daily percentage income (Next.js + Neon Postgres)",
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 3000",
     "build": "next build",

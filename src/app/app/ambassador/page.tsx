@@ -54,7 +54,7 @@ export default async function AmbassadorPage() {
               <Crown className="h-7 w-7" />
             </span>
             <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-amber-300/90">VornexChain Ambassador</p>
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-amber-300/90">Recoverly Ambassador</p>
               <h1 className="mt-1.5 text-2xl font-black tracking-tight text-white sm:text-3xl">
                 {isAmbassador ? "You are an official Ambassador" : "Represent the future of finance"}
               </h1>
@@ -91,7 +91,7 @@ export default async function AmbassadorPage() {
             {[
               { label: "Referred members", value: String(stats.referrals), icon: Users, accent: "text-amber-200", ring: "border-amber-300/30 bg-amber-300/10" },
               { label: "Active plans", value: String(stats.active_plans), icon: TrendingUp, accent: "text-neon-lime", ring: "border-neon-lime/25 bg-neon-lime/10" },
-              { label: "SpotGride bots", value: String(stats.bots), icon: Sparkles, accent: "text-neon-cyan", ring: "border-neon-cyan/25 bg-neon-cyan/10" },
+              { label: "Recoverly bots", value: String(stats.bots), icon: Sparkles, accent: "text-neon-cyan", ring: "border-neon-cyan/25 bg-neon-cyan/10" },
               { label: "Ambassador commission", value: `${settings.commissionPct}%`, icon: Gift, accent: "text-neon-violet", ring: "border-neon-violet/25 bg-neon-violet/10" },
             ].map((s) => (
               <div key={s.label} className="neon-card p-5">
@@ -204,7 +204,7 @@ export default async function AmbassadorPage() {
               </span>
               <h2 className="mt-4 text-lg font-bold text-white">KYC verification required</h2>
               <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-400">
-                Only KYC-verified members can apply to become a VornexChain Ambassador. Your current verification status is{" "}
+                Only KYC-verified members can apply to become a Recoverly Ambassador. Your current verification status is{" "}
                 <span className="font-semibold text-slate-200">{kycStatusLabel(user.kyc_status)}</span>.
               </p>
               <Link href="/app/settings?tab=kyc" className="btn-primary mt-5 inline-flex px-5 py-2.5 text-sm">

@@ -59,7 +59,7 @@ export function CheckRow({
 }) {
   return (
     <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-black/25 px-4 py-3 transition hover:border-brand/30">
-      <input type="checkbox" name={name} defaultChecked={checked} className="mt-0.5 h-4 w-4 shrink-0 accent-[#3b8cff]" />
+      <input type="checkbox" name={name} defaultChecked={checked} className="mt-0.5 h-4 w-4 shrink-0 accent-brand" />
       <span>
         <span className="block text-sm font-medium text-white">{label}</span>
         {hint && <span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500">{hint}</span>}

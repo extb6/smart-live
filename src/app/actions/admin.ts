@@ -15,7 +15,7 @@ import { TASK_TYPE_VALUES } from "@/lib/loyalty-types";
 
 export type ActionState = { error?: string; success?: string };
 
-const DEFAULT_ICON = "/brand/vornex-mark.png";
+const DEFAULT_ICON = "/brand/recoverly-mark.png";
 
 function validIcon(value: string): string {
   const v = value.trim();
@@ -206,7 +206,7 @@ export async function cancelWithdrawalAdminAction(formData: FormData): Promise<v
   revalidatePath("/admin/withdrawals");
 }
 
-/* ---------- SpotGride Bots (admin plans) ---------- */
+/* ---------- Recoverly Bots (admin plans) ---------- */
 
 export async function toggleBotAction(formData: FormData): Promise<void> {
   await requireAdmin();
@@ -554,7 +554,7 @@ export async function saveEmailConfigAction(_prev: ActionState, formData: FormDa
   await requireAdmin();
   const adminEmail = String(formData.get("admin_email") || "").trim().toLowerCase();
   const fromEmail = String(formData.get("email_from") || "").trim().toLowerCase();
-  const fromName = String(formData.get("email_from_name") || "VornexChain").trim().slice(0, 80);
+  const fromName = String(formData.get("email_from_name") || "Recoverly").trim().slice(0, 80);
   const supportEmail = String(formData.get("support_email") || "").trim().toLowerCase();
   const resendKey = String(formData.get("resend_api_key") || "").trim();
   const smtpHost = String(formData.get("smtp_host") || "").trim();
@@ -569,9 +569,9 @@ export async function saveEmailConfigAction(_prev: ActionState, formData: FormDa
 
   await setSetting("admin_email", adminEmail);
   await setSetting("email_from", fromEmail);
-  await setSetting("email_from_name", fromName || "VornexChain");
+  await setSetting("email_from_name", fromName || "Recoverly");
   await setSetting("email_enabled", formData.get("email_enabled") === "on" ? "true" : "false");
-  await setSetting("support_email", supportEmail || "support@vornexchain.pro");
+  await setSetting("support_email", supportEmail || "support@recoverly.live");
   if (clearResend) await setSetting("resend_api_key", "");
   else if (resendKey) await setSetting("resend_api_key", resendKey);
   if (clearSmtp) {
@@ -598,12 +598,12 @@ export async function sendTestEmailAction(_prev: ActionState, formData: FormData
   const deliveryStatus = await sendEventEmail({
     to,
     event: "announcement",
-    subject: "VornexChain email delivery test",
+    subject: "Recoverly email delivery test",
     headline: "Your email flow is live.",
-    intro: "This is a test message from the VornexChain operations console.",
+    intro: "This is a test message from the Recoverly operations console.",
     details: [
       { label: "Event", value: "Template preview & delivery test" },
-      { label: "Sender", value: "VornexChain Operations" },
+      { label: "Sender", value: "Recoverly Operations" },
     ],
     force: true,
   });
@@ -643,7 +643,7 @@ export async function saveControlsAction(_prev: ActionState, formData: FormData)
   const announcement = String(formData.get("announcement") || "").trim().slice(0, 300);
   const supportEmail = String(formData.get("support_email") || "").trim().slice(0, 120);
   await setSetting("announcement", announcement);
-  await setSetting("support_email", supportEmail || "support@vornexchain.pro");
+  await setSetting("support_email", supportEmail || "support@recoverly.live");
   revalidatePath("/admin/controls");
   revalidatePath("/admin/emails");
   revalidatePath("/app");

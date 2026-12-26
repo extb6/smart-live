@@ -25,10 +25,10 @@ export type HomepageContent = {
 };
 
 export const DEFAULT_HOMEPAGE: HomepageContent = {
-  heroKicker: "VornexChain · All-in-One Financial Ecosystem",
+  heroKicker: "Recoverly · All-in-One Financial Ecosystem",
   heroHeading: "Master",
   heroSubtitle:
-    "Experience lightning-fast execution, real-time market analysis, and advanced trading tools. VornexChain brings professional-grade trading to everyone.",
+    "Experience lightning-fast execution, real-time market analysis, and advanced trading tools. Recoverly brings professional-grade trading to everyone.",
   primaryCta: "Start Trading Now",
   secondaryCta: "Launch Terminal",
   heroWords: [
@@ -50,15 +50,15 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
   intro:
     "Direct access to high-liquidity markets. Trade Stocks, Forex, and Crypto Futures with up to 100x leverage on our institutional matching engine.",
   videoUrl: "https://www.youtube.com/watch?v=pp6S1eZaO6A",
-  videoTitle: "Welcome to VornexChain",
+  videoTitle: "Welcome to Recoverly",
   plansEyebrow: "Auto trading plans",
   plansTitle: "Explore and choose from Our auto trading plans",
   plansSubtitle:
-    "Recommended allocations across every trade sector, powered by the VornexChain managed strategy engine.",
+    "Recommended allocations across every trade sector, powered by the Recoverly managed strategy engine.",
   plansFootnote: "All plans include scheduled payouts, capital returned at cycle end and 24/7 live support.",
-  botsTitle: "SpotGride Bots",
-  botsSubtitle: "Managed SpotGride strategies that run automatically and credit earnings on schedule.",
-  whyTitle: "Why Choose VornexChain?",
+  botsTitle: "Recoverly Bots",
+  botsSubtitle: "Managed Recoverly strategies that run automatically and credit earnings on schedule.",
+  whyTitle: "Why Choose Recoverly?",
   whySubtitle: "Built for professional traders, designed for everyone. Experience the future of decentralised finance.",
   whyChoose: [
     { title: "Lightning Fast", body: "Execute trades in milliseconds with our advanced matching engine." },

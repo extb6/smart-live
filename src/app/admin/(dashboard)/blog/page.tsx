@@ -95,7 +95,7 @@ export default async function AdminBlogPage({
                   </label>
                   <label className="block">
                     <span className="label">Author</span>
-                    <input name="author" defaultValue={editing?.author ?? "VornexChain Desk"} className="input" />
+                    <input name="author" defaultValue={editing?.author ?? "Recoverly Desk"} className="input" />
                   </label>
                 </div>
                 <label className="block">
@@ -150,7 +150,7 @@ export default async function AdminBlogPage({
                   </label>
                   <label className="block">
                     <span className="label">Channel ID / @username</span>
-                    <input name="telegram_channel_id" defaultValue={settings.telegram_channel_id || ""} className="input font-mono text-xs" placeholder="@vornexchain" />
+                    <input name="telegram_channel_id" defaultValue={settings.telegram_channel_id || ""} className="input font-mono text-xs" placeholder="@recoverly" />
                   </label>
                 </div>
               </AdminForm>

@@ -16,7 +16,7 @@ export function Navbar({
   loggedIn = false,
   isAdmin = false,
   logo,
-  companyName = "VornexChain",
+  companyName = "Recoverly",
   sectors = [],
 }: {
   loggedIn?: boolean;

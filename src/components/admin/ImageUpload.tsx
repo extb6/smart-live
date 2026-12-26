@@ -6,7 +6,7 @@ import { ImagePlus, Loader2, Trash2 } from "lucide-react";
 export function ImageUpload({
   name,
   value,
-  fallback = "/brand/vornex-mark.png",
+  fallback = "/brand/recoverly-mark.png",
   label = "Plan icon / image",
 }: {
   name: string;

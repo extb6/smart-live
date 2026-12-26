@@ -6,7 +6,7 @@ import { getPublicConfig } from "@/lib/site-config";
 import { Logo } from "@/components/site/Logo";
 
 export const dynamic = "force-dynamic";
-export const metadata = privatePageMetadata("Verify Email", "Confirm your VornexChain email address.");
+export const metadata = privatePageMetadata("Verify Email", "Confirm your Recoverly email address.");
 
 export default async function VerifyEmailPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   const { token } = await searchParams;
@@ -21,7 +21,7 @@ export default async function VerifyEmailPage({ searchParams }: { searchParams: 
         <Logo
           href="/"
           src={config?.favicon || "/icon.png"}
-          name={config?.companyName || "VornexChain"}
+          name={config?.companyName || "Recoverly"}
           className="justify-center"
         />
 

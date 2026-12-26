@@ -34,14 +34,20 @@ export async function createDepositAction(_prev: ActionState, formData: FormData
   if (!Number.isFinite(amount) || amount < minDeposit) return { error: `Minimum deposit is $${minDeposit.toFixed(2)}.` };
   if (amount > maxDeposit) return { error: `Maximum deposit is $${maxDeposit.toFixed(2)}.` };
 
+  const proofUrl = String(formData.get("proof_url") || "").trim();
+  if (!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(proofUrl) && !/^https?:\/\//.test(proofUrl)) {
+    return { error: "Upload a payment proof screenshot before submitting your deposit." };
+  }
+  if (proofUrl.length > 5_600_000) return { error: "Payment proof image is too large (max 4 MB)." };
+
   const fee = Math.round(amount * (method.fee_pct / 100) * 100) / 100;
   const label = methodDisplayName(method, slug);
   const details = method.details;
   const reference = ref("DEP");
   const ins = await sql<{ id: number }>(
-    `INSERT INTO deposits (user_id, ref, method, amount, fee, status, address)
-     VALUES ($1,$2,$3,$4,$5,'pending',$6) RETURNING id`,
-    [user.id, reference, slug, amount.toFixed(2), fee.toFixed(2), details],
+    `INSERT INTO deposits (user_id, ref, method, amount, fee, status, address, proof_url)
+     VALUES ($1,$2,$3,$4,$5,'pending',$6,$7) RETURNING id`,
+    [user.id, reference, slug, amount.toFixed(2), fee.toFixed(2), details, proofUrl],
   );
   const depositId = ins.rows[0].id;
 
@@ -67,6 +73,7 @@ export async function createDepositAction(_prev: ActionState, formData: FormData
         { label: "Method", value: label },
         { label: "Network", value: method.network || "—" },
         { label: "Payment address", value: details || "See dashboard" },
+        { label: "Payment proof", value: "Attached to deposit request" },
       ],
     },
   });
@@ -87,6 +94,7 @@ export async function createDepositAction(_prev: ActionState, formData: FormData
       { label: "Amount", value: money(amount) },
       { label: "Method", value: label },
       { label: "Deposit details", value: details },
+      { label: "Payment proof", value: "View in Admin → Deposit Requests" },
     ],
     ctaHref: "/admin/deposits",
   });
@@ -132,12 +140,24 @@ export async function createWithdrawalAction(_prev: ActionState, formData: FormD
   if (!controls.withdrawals_enabled) return { error: "Withdrawals are temporarily paused. Please try again later." };
   { const msg = await kycBlockMessage(user, "withdrawals"); if (msg) return { error: msg }; }
   const slug = String(formData.get("method") || "").trim();
-  const address = String(formData.get("address") || "").trim();
   const amount = Number(formData.get("amount"));
+  const walletId = Number(formData.get("wallet_id") || 0);
+  let address = String(formData.get("address") || "").trim();
+  let walletLabel = "";
+  if (walletId > 0) {
+    const w = await sql<{ address: string; label: string; currency: string; network: string }>(
+      "SELECT address, label, currency, network FROM user_wallets WHERE id = $1 AND user_id = $2",
+      [walletId, user.id],
+    );
+    const saved = w.rows[0];
+    if (!saved) return { error: "Saved wallet not found." };
+    address = saved.address;
+    walletLabel = `${saved.label} (${saved.currency} · ${saved.network})`;
+  }
   const methods = await getPaymentMethods("withdrawal");
   const method = methods.find((m) => m.slug === slug);
   if (!method) return { error: "Choose a valid withdrawal method." };
-  if (address.length < 6) return { error: "Enter valid destination details." };
+  if (address.length < 6) return { error: "Enter valid destination details or select a saved wallet." };
   const settings = await getSettings();
   const minWithdraw = Math.max(numSetting(settings, "withdraw_min", 20), method.min_amount);
   const maxWithdraw = Math.min(method.max_amount, 100000);
@@ -148,6 +168,7 @@ export async function createWithdrawalAction(_prev: ActionState, formData: FormD
   const fee = Math.round(amount * (feePct / 100) * 100) / 100;
   const total = amount + fee;
   const label = methodDisplayName(method, slug);
+  const destinationDisplay = walletLabel ? `${walletLabel} — ${address}` : address;
   const instant = method.processing === "automatic" && method.auto_approve;
   const reference = ref("WDR");
   try {
@@ -183,7 +204,7 @@ export async function createWithdrawalAction(_prev: ActionState, formData: FormD
           { label: "Amount", value: money(amount) },
           { label: "Fee", value: money(fee) },
           { label: "Method", value: label },
-          { label: "Destination", value: address },
+          { label: "Destination", value: destinationDisplay },
         ],
       },
     });
@@ -206,7 +227,7 @@ export async function createWithdrawalAction(_prev: ActionState, formData: FormD
         { label: "Amount", value: money(amount) },
         { label: "Fee", value: money(fee) },
         { label: "Method", value: label },
-        { label: "Destination", value: address },
+        { label: "Destination", value: destinationDisplay },
       ],
     },
   });
@@ -227,7 +248,7 @@ export async function createWithdrawalAction(_prev: ActionState, formData: FormD
       { label: "Amount", value: money(amount) },
       { label: "Fee", value: money(fee) },
       { label: "Method", value: label },
-      { label: "Destination", value: address },
+      { label: "Destination", value: destinationDisplay },
     ],
     ctaHref: "/admin/withdrawals",
   });

@@ -6,7 +6,7 @@ import { LoginForm } from "@/components/auth/LoginForm";
 import { getSessionUser } from "@/lib/auth";
 import { Logo } from "@/components/site/Logo";
 
-export const metadata = privatePageMetadata("Sign In", "Sign in to your VornexChain account.");
+export const metadata = privatePageMetadata("Sign In", "Sign in to your Recoverly account.");
 export const dynamic = "force-dynamic";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
@@ -30,7 +30,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             </h2>
             <ul className="mt-6 space-y-3 text-sm text-slate-300">
               {[
-                [Bot, "SpotGride Bots running 24/7"],
+                [Bot, "Recoverly Bots running 24/7"],
                 [Sparkles, "Scheduled payouts credited automatically"],
                 [ShieldCheck, "Withdraw anytime after review"],
               ].map(([Icon, text], i) => {
@@ -53,7 +53,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <Link href="/" className="mb-6 inline-flex items-center gap-1.5 text-xs text-slate-400 transition hover:text-white">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to home
           </Link>
-          <h1 className="text-2xl font-bold text-white">Sign in to VornexChain</h1>
+          <h1 className="text-2xl font-bold text-white">Sign in to Recoverly</h1>
           <p className="mt-1.5 text-sm text-slate-400">Access your dashboard, bots and payouts.</p>
           <div className="mt-7">
             <LoginForm next={next} />

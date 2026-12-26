@@ -11,7 +11,7 @@ const TOGGLES: { key: keyof PlatformControls; label: string; hint: string }[] = 
   { key: "trading_enabled", label: "Trading terminal", hint: "Allow opening new positions across all asset classes." },
   { key: "deposits_enabled", label: "Deposits", hint: "Allow users to submit new deposit requests." },
   { key: "withdrawals_enabled", label: "Withdrawals", hint: "Allow users to submit withdrawal requests." },
-  { key: "bots_enabled", label: "SpotGride Bots", hint: "Allow users to activate SpotGride Bots." },
+  { key: "bots_enabled", label: "Recoverly Bots", hint: "Allow users to activate Recoverly Bots." },
   { key: "plans_enabled", label: "Feature plans", hint: "Allow users to activate plans on all feature pages." },
   { key: "transfers_enabled", label: "Internal transfers", hint: "Allow user-to-user balance transfers." },
   { key: "referrals_enabled", label: "Referrals", hint: "Show referral rewards and invite links." },
@@ -48,7 +48,7 @@ export function UserEndControlsForm({ controls }: { controls: PlatformControls }
         </label>
         <label className="block">
           <span className="label">Support email</span>
-          <input name="support_email" defaultValue={controls.support_email} placeholder="support@vornexchain.pro" className="input" />
+          <input name="support_email" defaultValue={controls.support_email} placeholder="support@recoverly.live" className="input" />
         </label>
       </div>
 

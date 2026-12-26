@@ -91,7 +91,7 @@ export function DashboardShell({
   initialUnread,
   announcement = "",
   logo,
-  companyName = "VornexChain",
+  companyName = "Recoverly",
   avatar = "",
   nav: navProp,
   mobileNav: mobileNavProp,

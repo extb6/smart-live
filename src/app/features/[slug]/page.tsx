@@ -20,12 +20,12 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const feature = getFeature(slug);
-  if (!feature) return pageMetadata({ title: "Feature not found", description: "Explore VornexChain features.", path: "/features", noIndex: true });
+  if (!feature) return pageMetadata({ title: "Feature not found", description: "Explore Recoverly features.", path: "/features", noIndex: true });
   return pageMetadata({
     title: `${feature.name} — ${feature.tagline}`,
     description: feature.short,
     path: `/features/${slug}`,
-    keywords: [feature.name, feature.badge, feature.tagline, "VornexChain features"],
+    keywords: [feature.name, feature.badge, feature.tagline, "Recoverly features"],
   });
 }
 
@@ -59,8 +59,8 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             "@type": "WebPage",
             name: feature.name,
             description: feature.short,
-            url: `https://www.vornexchain.pro/features/${slug}`,
-            isPartOf: { "@id": "https://www.vornexchain.pro/#website" },
+            url: `https://recoverly.live/features/${slug}`,
+            isPartOf: { "@id": "https://recoverly.live/#website" },
           },
         ]}
       />

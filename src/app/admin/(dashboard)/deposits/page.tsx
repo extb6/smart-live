@@ -13,6 +13,7 @@ import { PaymentMethodManager } from "@/components/admin/PaymentMethodManager";
 import { qrDataUrl } from "@/lib/qr";
 import { EmptyState, PageHeader, Panel, StatTile } from "@/components/ui/DashboardUI";
 import type { Deposit } from "@/lib/types";
+type AdminDeposit = Deposit & { proof_url?: string };
 
 export const metadata = { title: "Admin · Deposits" };
 export const dynamic = "force-dynamic";
@@ -21,9 +22,9 @@ export default async function AdminDepositsPage() {
   await requireAdmin();
   const [methods, depRes, statsRes] = await Promise.all([
     getPaymentMethods("deposit", true),
-    sql<Deposit>(
+    sql<AdminDeposit>(
       `SELECT d.id, d.user_id, d.ref, d.method, d.amount::float8 AS amount, d.fee::float8 AS fee,
-              d.status, d.address, d.created_at, u.email AS user_email, u.name AS user_name
+              d.status, d.address, d.proof_url, d.created_at, u.email AS user_email, u.name AS user_name
        FROM deposits d JOIN users u ON u.id = d.user_id
        ORDER BY CASE WHEN d.status = 'pending' THEN 0 ELSE 1 END, d.created_at DESC LIMIT 60`,
     ),
@@ -90,6 +91,12 @@ export default async function AdminDepositsPage() {
                 <p className="mt-3 break-all rounded-lg border border-white/5 bg-black/30 px-3 py-2 font-mono text-[10px] text-slate-400">
                   {d.address}
                 </p>
+                {d.proof_url && (
+                  <a href={d.proof_url} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-2 rounded-lg border border-brand/25 bg-brand/[0.05] p-2 text-[11px] font-semibold text-brand-bright hover:bg-brand/[0.1]">
+                    <img src={d.proof_url} alt="Deposit proof" className="h-10 w-10 rounded object-cover" />
+                    View uploaded payment proof
+                  </a>
+                )}
                 <div className="mt-3 space-y-2">
                   <input
                     name="note"

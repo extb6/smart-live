@@ -19,19 +19,19 @@ export const SITE_PAGES: SitePage[] = [
       {
         heading: "Client support",
         body: [
-          "For account, deposit, withdrawal or trading questions, email support@vornexchain.pro. Live support is available 24/7 through the chat button on every page.",
+          "For account, deposit, withdrawal or trading questions, email support@recoverly.live. Live support is available 24/7 through the chat button on every page.",
         ],
       },
       {
         heading: "Compliance & legal",
         body: [
-          "Regulatory, audit and legal enquiries can be sent to compliance@vornexchain.pro. We aim to acknowledge formal requests within two business days.",
+          "Regulatory, audit and legal enquiries can be sent to compliance@recoverly.live. We aim to acknowledge formal requests within two business days.",
         ],
       },
       {
         heading: "Partnerships",
         body: [
-          "For referral partnerships, institutional liquidity and API access, contact partners@vornexchain.pro with a short description of your requirements.",
+          "For referral partnerships, institutional liquidity and API access, contact partners@recoverly.live with a short description of your requirements.",
         ],
       },
     ],
@@ -41,7 +41,7 @@ export const SITE_PAGES: SitePage[] = [
     eyebrow: "Legal",
     title: "License & Regulation",
     intro:
-      "VornexChain operates under strict regulatory oversight, ensuring your investments are protected by industry-leading security standards and legal compliance.",
+      "Recoverly operates under strict regulatory oversight, ensuring your investments are protected by industry-leading security standards and legal compliance.",
     sections: [
       {
         heading: "Registrations",
@@ -67,7 +67,7 @@ export const SITE_PAGES: SitePage[] = [
       {
         heading: "Document requests",
         body: [
-          "Copies of certificates and regulatory disclosures are available to verified clients and counterparties on request. Email compliance@vornexchain.pro and include your account reference.",
+          "Copies of certificates and regulatory disclosures are available to verified clients and counterparties on request. Email compliance@recoverly.live and include your account reference.",
         ],
       },
     ],
@@ -77,7 +77,7 @@ export const SITE_PAGES: SitePage[] = [
     eyebrow: "Legal",
     title: "Privacy Policy",
     intro:
-      "This policy explains what information VornexChain collects, how we use it, and the choices you have. We keep data collection limited to what is necessary to operate your account safely.",
+      "This policy explains what information Recoverly collects, how we use it, and the choices you have. We keep data collection limited to what is necessary to operate your account safely.",
     sections: [
       {
         heading: "Information we collect",
@@ -110,7 +110,7 @@ export const SITE_PAGES: SitePage[] = [
       {
         heading: "Your rights",
         body: [
-          "Depending on your jurisdiction, you may request access, correction, export or deletion of your personal data. Contact privacy@vornexchain.pro to exercise these rights.",
+          "Depending on your jurisdiction, you may request access, correction, export or deletion of your personal data. Contact privacy@recoverly.live to exercise these rights.",
         ],
       },
     ],
@@ -120,7 +120,7 @@ export const SITE_PAGES: SitePage[] = [
     eyebrow: "Legal",
     title: "Terms & Conditions",
     intro:
-      "By accessing or using VornexChain you agree to these terms. Please read them carefully before opening an account or trading.",
+      "By accessing or using Recoverly you agree to these terms. Please read them carefully before opening an account or trading.",
     sections: [
       {
         heading: "Eligibility",
@@ -165,7 +165,7 @@ export const SITE_PAGES: SitePage[] = [
     eyebrow: "Legal",
     title: "Risk Disclosure",
     intro:
-      "Trading and investing carry risk. This disclosure summarises the principal risks you should understand before using VornexChain.",
+      "Trading and investing carry risk. This disclosure summarises the principal risks you should understand before using Recoverly.",
     sections: [
       {
         heading: "Market risk",
@@ -182,7 +182,7 @@ export const SITE_PAGES: SitePage[] = [
       {
         heading: "Automated strategies",
         body: [
-          "SpotGride Bots and automated strategies apply predefined rules but cannot eliminate risk or guarantee profit. Targets and historical performance are not promises of future results.",
+          "Recoverly Bots and automated strategies apply predefined rules but cannot eliminate risk or guarantee profit. Targets and historical performance are not promises of future results.",
         ],
       },
       {

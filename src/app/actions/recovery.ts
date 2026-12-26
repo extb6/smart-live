@@ -40,7 +40,7 @@ export async function submitRecoveryRequestAction(_prev: ActionState, formData: 
   const res = await sql<{ id: number }>(
     `INSERT INTO fund_recovery_requests (user_id, source, project_name, amount, loss_date, description, evidence, fee_amount)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`,
-    [user.id, source, projectName || "VornexChain", amount.toFixed(2), lossDate, description.slice(0, 3000), evidence, fee.toFixed(2)],
+    [user.id, source, projectName || "Recoverly", amount.toFixed(2), lossDate, description.slice(0, 3000), evidence, fee.toFixed(2)],
   );
 
   await notifyUser(user.id, {
@@ -54,7 +54,7 @@ export async function submitRecoveryRequestAction(_prev: ActionState, formData: 
       details: [
         { label: "Request", value: `#${res.rows[0].id}` },
         { label: "Amount lost", value: `$${amount.toFixed(2)}` },
-        { label: "Source", value: source === "internal" ? "VornexChain platform" : projectName || "External project" },
+        { label: "Source", value: source === "internal" ? "Recoverly platform" : projectName || "External project" },
         { label: "Data-mining fee", value: `$${fee.toFixed(2)} (payable after approval)` },
       ],
     },
@@ -128,7 +128,7 @@ export async function approveRecoveryAction(formData: FormData): Promise<void> {
         details: [
           { label: "Request", value: `#${id}` },
           { label: "Data-mining fee", value: `$${Number(row.fee_amount).toFixed(2)}` },
-          { label: "Source", value: row.source === "internal" ? "VornexChain platform" : "External project" },
+          { label: "Source", value: row.source === "internal" ? "Recoverly platform" : "External project" },
         ],
       },
     });

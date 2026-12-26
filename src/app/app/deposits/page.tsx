@@ -10,6 +10,7 @@ import { DepositForm } from "@/components/app/DepositForm";
 import { qrDataUrl } from "@/lib/qr";
 import { EmptyState, Panel, StatTile } from "@/components/ui/DashboardUI";
 import type { Deposit } from "@/lib/types";
+type DepositWithProof = Deposit & { proof_url?: string };
 
 export const metadata = { title: "Deposits" };
 export const dynamic = "force-dynamic";
@@ -19,8 +20,8 @@ export default async function DepositsPage() {
   const [controls, methods, res] = await Promise.all([
     getControls(),
     getPaymentMethods("deposit"),
-    sql<Deposit>(
-      `SELECT id, user_id, ref, method, amount::float8 AS amount, fee::float8 AS fee, status, address, created_at
+    sql<DepositWithProof>(
+      `SELECT id, user_id, ref, method, amount::float8 AS amount, fee::float8 AS fee, status, address, proof_url, created_at
        FROM deposits WHERE user_id = $1 ORDER BY created_at DESC`,
       [user.id],
     ),
@@ -95,8 +96,15 @@ export default async function DepositsPage() {
                   </div>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2">
                     <span className="break-all font-mono text-[11px] text-slate-400">{d.address}</span>
-                    <span className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-500">
-                      <Check className="h-3 w-3" /> Deposit details
+                    <span className="flex items-center gap-2">
+                      {d.proof_url && (
+                        <a href={d.proof_url} target="_blank" rel="noopener noreferrer" className="text-[10px] font-semibold text-brand-bright hover:underline">
+                          View proof
+                        </a>
+                      )}
+                      <span className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-500">
+                        <Check className="h-3 w-3" /> Deposit details
+                      </span>
                     </span>
                   </div>
                 </div>

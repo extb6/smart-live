@@ -7,9 +7,9 @@ export const DEFAULT_PRIVILEGES: AmbassadorPrivilege[] = [
   { title: "Boosted referral commission", description: "Earn a higher commission on every referred investment for as long as you remain an ambassador." },
   { title: "Exclusive ambassador badge", description: "A gold ambassador badge appears on your account and profile across the dashboard." },
   { title: "Priority support desk", description: "Jump the queue with a dedicated support channel and faster response times." },
-  { title: "Early product access", description: "Get first access to new trade sectors, plans and SpotGride strategies before public launch." },
+  { title: "Early product access", description: "Get first access to new trade sectors, plans and Recoverly strategies before public launch." },
   { title: "Monthly performance rewards", description: "Top ambassadors receive monthly bonuses based on community growth and engagement." },
-  { title: "Official ambassador kit", description: "Branded assets, banners and campaign material to help you represent VornexChain." },
+  { title: "Official ambassador kit", description: "Branded assets, banners and campaign material to help you represent Recoverly." },
 ];
 
 export type AmbassadorSettings = {

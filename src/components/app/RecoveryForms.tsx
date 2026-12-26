@@ -23,7 +23,7 @@ export function RecoveryRequestForm({ intro, feeNote }: { intro?: string; feeNot
           <span className="label">Where did the loss occur?</span>
           <select name="source" className="input" defaultValue="external">
             <option value="external" className="bg-ink-900">External project or scheme</option>
-            <option value="internal" className="bg-ink-900">VornexChain platform (internal)</option>
+            <option value="internal" className="bg-ink-900">Recoverly platform (internal)</option>
           </select>
         </label>
         <label className="block">

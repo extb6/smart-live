@@ -27,9 +27,9 @@ export function AdminAuthShell({
 
       <header className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between gap-3">
         <Link href="/" className="inline-flex items-center gap-2.5">
-          <img src="/brand/vornex-mark.png" alt="VornexChain" width={28} height={28} className="h-7 w-auto" />
+          <img src="/brand/recoverly-mark.png" alt="Recoverly" width={28} height={28} className="h-7 w-auto" />
           <span className="text-sm font-semibold tracking-[-0.02em] text-white">
-            Vornex<span className="text-neon-amber">Admin</span>
+            Recoverly<span className="text-neon-amber">Admin</span>
           </span>
         </Link>
         <span className="rounded-md border border-neon-amber/25 bg-neon-amber/[0.07] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-neon-amber sm:text-[10px]">
@@ -63,7 +63,7 @@ export function AdminAuthShell({
       </div>
 
       <footer className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-2 text-[11px] text-slate-600 sm:flex-row">
-        <span>© VornexChain Operations</span>
+        <span>© Recoverly Operations</span>
         <Link href="/" className="transition hover:text-slate-300">
           ← Back to website
         </Link>

@@ -182,26 +182,26 @@ export const EXTRA_FAQS: FaqSeed[] = [
     category: "Plans",
   },
 
-  // SpotGride Bots
+  // Recoverly Bots
   {
-    question: "What are SpotGride Bots?",
-    answer: "SpotGride Bots (previously called AI Bots) are managed strategies that run automatically on your behalf. Each bot has its own daily return range, minimum and maximum allocation, and cycle length. You activate a bot, it trades the strategy, and earnings are credited on schedule with your capital returned at cycle end.",
-    category: "SpotGride Bots",
+    question: "What are Recoverly Bots?",
+    answer: "Recoverly Bots (previously called AI Bots) are managed strategies that run automatically on your behalf. Each bot has its own daily return range, minimum and maximum allocation, and cycle length. You activate a bot, it trades the strategy, and earnings are credited on schedule with your capital returned at cycle end.",
+    category: "Recoverly Bots",
   },
   {
-    question: "How are SpotGride Bot earnings paid?",
+    question: "How are Recoverly Bot earnings paid?",
     answer: "Each active bot accrues profit daily within its listed daily range. Earnings are credited to your available balance on the daily schedule, and your original capital is returned when the cycle finishes. Every payout creates a transaction record and a notification.",
-    category: "SpotGride Bots",
+    category: "Recoverly Bots",
   },
   {
-    question: "Can I stop a SpotGride Bot before its cycle ends?",
+    question: "Can I stop a Recoverly Bot before its cycle ends?",
     answer: "Bots run for the full cycle shown on the bot card. Early closure is not available from the dashboard, so make sure the cycle length suits you before activating. At the end of the cycle your capital is returned automatically to your available balance.",
-    category: "SpotGride Bots",
+    category: "Recoverly Bots",
   },
   {
-    question: "Why can't I activate a SpotGride Bot?",
+    question: "Why can't I activate a Recoverly Bot?",
     answer: "Check that the amount is within the bot's minimum and maximum, that you have enough available balance, and that your loyalty level meets any requirement shown on the card. If KYC gating is enabled for bots, complete verification in Settings → KYC first. The activation form will display the specific reason if it cannot proceed.",
-    category: "SpotGride Bots",
+    category: "Recoverly Bots",
   },
 
   // Trade Portfolio
@@ -307,7 +307,7 @@ export const EXTRA_FAQS: FaqSeed[] = [
 
   // Ambassador
   {
-    question: "How do I become a VornexChain Ambassador?",
+    question: "How do I become a Recoverly Ambassador?",
     answer: "You must have verified KYC. Open the profile menu and choose Become an Ambassador, review the programme details and fee, then submit your application. An administrator reviews it and, once approved, your account is upgraded and your ambassador dashboard, referral code and tasks become available.",
     category: "Ambassador",
   },
@@ -352,7 +352,7 @@ export const EXTRA_FAQS: FaqSeed[] = [
   // Support & technical
   {
     question: "How do I contact support?",
-    answer: "Open Help & Support from the sidebar to submit a ticket, or use the live chat bubble available on every page. You can also email support@vornexchain.pro. Our team replies through your notifications and by email, and you can follow every ticket from the Help page.",
+    answer: "Open Help & Support from the sidebar to submit a ticket, or use the live chat bubble available on every page. You can also email support@recoverly.live. Our team replies through your notifications and by email, and you can follow every ticket from the Help page.",
     category: "Support",
   },
   {
@@ -399,7 +399,7 @@ export const EXTRA_FAQS: FaqSeed[] = [
   },
   {
     question: "Why did names or layouts change after an update?",
-    answer: "We occasionally rename or reorganise features to make them clearer — for example AI Bots became SpotGride Bots and Portfolio became Trade Portfolio. The functionality and your existing records are preserved. Blog announcements explain significant changes and where to find moved features.",
+    answer: "We occasionally rename or reorganise features to make them clearer — for example AI Bots became Recoverly Bots and Portfolio became Trade Portfolio. The functionality and your existing records are preserved. Blog announcements explain significant changes and where to find moved features.",
     category: "Platform updates",
   },
   {

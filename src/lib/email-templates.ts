@@ -86,7 +86,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     accent: "#3b8cff",
     headline: "Your edge starts here.",
     intro:
-      "Welcome to VornexChain — an all-in-one financial ecosystem for trading, managed auto-trading plans and portfolio tools. Your account is live, and you can start earning with as little as $50.",
+      "Welcome to Recoverly — an all-in-one financial ecosystem for trading, managed auto-trading plans and portfolio tools. Your account is live, and you can start earning with as little as $50.",
     ctaLabel: "Open your dashboard",
     ctaHref: "/app",
   },
@@ -97,7 +97,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     accent: "#a855f7",
     headline: "Your network just grew.",
     intro:
-      "Someone used your invitation link to join VornexChain. Keep sharing to climb the referral levels and unlock bigger cash rewards — you earn commission when they fund their account.",
+      "Someone used your invitation link to join Recoverly. Keep sharing to climb the referral levels and unlock bigger cash rewards — you earn commission when they fund their account.",
     ctaLabel: "Track your referrals",
     ctaHref: "/app/referrals",
   },
@@ -231,7 +231,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     badge: "TRANSFER SENT",
     accent: "#3b8cff",
     headline: "Your transfer is complete.",
-    intro: "Funds have been delivered instantly to the recipient's VornexChain account.",
+    intro: "Funds have been delivered instantly to the recipient's Recoverly account.",
     ctaLabel: "View transactions",
     ctaHref: "/app/transactions",
   },
@@ -276,17 +276,17 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     ctaHref: "/app/plans",
   },
   bot_activated: {
-    label: "SpotGride Bot activated",
+    label: "Recoverly Bot activated",
     category: "Plans",
-    badge: "SPOTGRIDE BOT LIVE",
+    badge: "RECOVERLY BOT LIVE",
     accent: "#a855f7",
     headline: "Your AI engine is running.",
     intro: "Capital is deployed and the strategy is working for you around the clock.",
-    ctaLabel: "View SpotGride Bots",
+    ctaLabel: "View Recoverly Bots",
     ctaHref: "/app/bots",
   },
   bot_earnings: {
-    label: "SpotGride Bot earnings",
+    label: "Recoverly Bot earnings",
     category: "Earnings",
     badge: "DAILY PROFIT",
     accent: "#22c55e",
@@ -296,12 +296,12 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     ctaHref: "/app/bots",
   },
   bot_ended: {
-    label: "SpotGride Bot cycle ended",
+    label: "Recoverly Bot cycle ended",
     category: "Plans",
     badge: "CYCLE COMPLETE",
     accent: "#a855f7",
     headline: "Another cycle, completed.",
-    intro: "Your SpotGride Bot finished its run. Total returns and capital are back in your available balance.",
+    intro: "Your Recoverly Bot finished its run. Total returns and capital are back in your available balance.",
     ctaLabel: "Activate another portfolio",
     ctaHref: "/app/bots",
   },
@@ -362,7 +362,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     badge: "SECURITY ALERT",
     accent: "#3b8cff",
     headline: "New sign-in to your account.",
-    intro: "Your VornexChain account was just accessed. If this was you, no action is needed. If not, change your password right away.",
+    intro: "Your Recoverly account was just accessed. If this was you, no action is needed. If not, change your password right away.",
     ctaLabel: "Review security",
     ctaHref: "/app/settings?tab=security",
   },
@@ -431,13 +431,13 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     category: "Operations",
     badge: "PLATFORM UPDATE",
     accent: "#3b8cff",
-    headline: "Something new from VornexChain.",
+    headline: "Something new from Recoverly.",
     intro: "We have an update to share with you.",
     ctaLabel: "Open dashboard",
     ctaHref: "/app",
   },
   direct_message: {
-    label: "Message from VornexChain",
+    label: "Message from Recoverly",
     category: "Support",
     badge: "DIRECT MESSAGE",
     accent: "#3b8cff",
@@ -612,7 +612,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     badge: "AMBASSADOR",
     accent: "#fbbf24",
     headline: "Your Ambassador application is in.",
-    intro: "We received your request to become a VornexChain Ambassador. Our team will review your eligibility after confirming your submission fee.",
+    intro: "We received your request to become a Recoverly Ambassador. Our team will review your eligibility after confirming your submission fee.",
     ctaLabel: "View application",
     ctaHref: "/app/ambassador",
   },
@@ -652,7 +652,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     badge: "ACCOUNT UPDATE",
     accent: "#3b8cff",
     headline: "Your Ambassador status has changed.",
-    intro: "Your account has been returned to a standard trader account. Thank you for representing VornexChain.",
+    intro: "Your account has been returned to a standard trader account. Thank you for representing Recoverly.",
     ctaLabel: "Open dashboard",
     ctaHref: "/app",
   },
@@ -757,7 +757,7 @@ function renderAbout(about: string): string {
   return `<tr><td style="padding:0 0 22px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1b2a46;border-radius:16px;background-color:#0a1224;">
       <tr><td style="padding:20px 22px;">
-        <p style="margin:0 0 8px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#7db7ff;font-family:${MONO};">ABOUT VORNEXCHAIN</p>
+        <p style="margin:0 0 8px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#7db7ff;font-family:${MONO};">ABOUT RECOVERLY</p>
         <p style="margin:0;font-size:14px;line-height:1.7;color:#cbd5e1;">${escapeHtml(about)}</p>
       </td></tr>
     </table>
@@ -884,7 +884,7 @@ function renderReferralPromo(promo: EmailReferralPromo, baseUrl: string, accent:
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #24365a;border-radius:18px;background-color:#0a1224;overflow:hidden;border-collapse:separate;">
       <tr><td style="padding:0;">
         <a href="${escapeHtml(href)}" target="_blank" style="display:block;text-decoration:none;">
-          <img src="${escapeHtml(promo.bannerUrl)}" alt="VornexChain referral programme — invite friends and earn more" width="528" style="display:block;width:100%;max-width:528px;height:auto;border:0;outline:none;text-decoration:none;">
+          <img src="${escapeHtml(promo.bannerUrl)}" alt="Recoverly referral programme — invite friends and earn more" width="528" style="display:block;width:100%;max-width:528px;height:auto;border:0;outline:none;text-decoration:none;">
         </a>
       </td></tr>
       <tr><td style="padding:18px 22px 22px;">
@@ -914,15 +914,15 @@ function renderReferralPromo(promo: EmailReferralPromo, baseUrl: string, accent:
 
 export function renderEmailHtml(input: RenderEmailInput): string {
   const meta = EMAIL_EVENTS[input.event];
-  const logoUrl = `${input.baseUrl}/brand/email/vornex-logo-email.png`;
-  const markUrl = `${input.baseUrl}/brand/email/vornex-mark-email.png`;
+  const logoUrl = `${input.baseUrl}/brand/email/recoverly-logo-email.png`;
+  const markUrl = `${input.baseUrl}/brand/email/recoverly-mark-email.png`;
   const accent = meta.accent;
   const headline = escapeHtml(input.headline || meta.headline);
   const intro = escapeHtml(input.intro || meta.intro);
   const greeting = input.name ? `Hi ${escapeHtml(input.name.split(" ")[0])},` : "Hello,";
   const ctaLabel = escapeHtml(input.ctaLabel || meta.ctaLabel);
   const ctaHref = escapeHtml(absoluteUrl(input.baseUrl, input.ctaHref || meta.ctaHref));
-  const footnote = escapeHtml(input.footnote || "This message was sent to you because of activity on your VornexChain account.");
+  const footnote = escapeHtml(input.footnote || "This message was sent to you because of activity on your Recoverly account.");
   const preheader = escapeHtml((input.intro || meta.intro).replace(/\s+/g, " ").slice(0, 150));
   const showPromo = Boolean(input.referral) && !meta.internal;
 
@@ -953,7 +953,7 @@ export function renderEmailHtml(input: RenderEmailInput): string {
 <meta name="x-apple-disable-message-reformatting">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
-<title>${escapeHtml(meta.label)} · VornexChain</title>
+<title>${escapeHtml(meta.label)} · Recoverly</title>
 <!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
 </head>
 <body style="margin:0;padding:0;width:100%;background-color:#050812;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
@@ -966,7 +966,7 @@ export function renderEmailHtml(input: RenderEmailInput): string {
         <!-- Header: centered brand logo -->
         <tr><td align="center" style="padding:26px 32px 20px;border-bottom:1px solid #16223a;background-color:#0a1020;background-image:radial-gradient(ellipse at 50% 0%,rgba(59,140,255,0.16),rgba(10,16,32,0) 72%);">
           <a href="${escapeHtml(input.baseUrl)}" target="_blank" style="display:inline-block;text-decoration:none;">
-            <img src="${escapeHtml(logoUrl)}" alt="VornexChain" width="176" height="37" style="display:block;width:176px;height:37px;object-fit:contain;margin:0 auto;border:0;outline:none;text-decoration:none;">
+            <img src="${escapeHtml(logoUrl)}" alt="Recoverly" width="176" height="37" style="display:block;width:176px;height:37px;object-fit:contain;margin:0 auto;border:0;outline:none;text-decoration:none;">
           </a>
         </td></tr>
         <!-- Hero -->
@@ -1002,17 +1002,17 @@ export function renderEmailHtml(input: RenderEmailInput): string {
         <tr><td style="padding:22px 32px 26px;border-top:1px solid #16223a;background-color:#080d19;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
             <td align="center">
-              <img src="${escapeHtml(markUrl)}" alt="VornexChain" width="26" height="23" style="display:block;width:26px;height:23px;object-fit:contain;margin:0 auto 12px;border:0;outline:none;">
+              <img src="${escapeHtml(markUrl)}" alt="Recoverly" width="26" height="23" style="display:block;width:26px;height:23px;object-fit:contain;margin:0 auto 12px;border:0;outline:none;">
               <p style="margin:0 0 12px;font-size:12px;line-height:1.6;color:#64748b;max-width:420px;">${footnote}</p>
               <p style="margin:0 0 12px;font-size:11px;line-height:1.6;color:#7c8da8;">
                 ${footerLinks}
               </p>
-              <p style="margin:0;font-size:11px;color:#475569;">&copy; ${new Date().getFullYear()} VornexChain · Precision in every move.</p>
+              <p style="margin:0;font-size:11px;color:#475569;">&copy; ${new Date().getFullYear()} Recoverly · Precision in every move.</p>
             </td>
           </tr></table>
         </td></tr>
       </table>
-      <p style="margin:18px 0 0;font-size:11px;color:#475569;text-align:center;">VornexChain · ${escapeHtml(meta.category)} notification</p>
+      <p style="margin:18px 0 0;font-size:11px;color:#475569;text-align:center;">Recoverly · ${escapeHtml(meta.category)} notification</p>
     </td></tr>
   </table>
 </body>
@@ -1022,7 +1022,7 @@ export function renderEmailHtml(input: RenderEmailInput): string {
 export function renderEmailText(input: RenderEmailInput): string {
   const meta = EMAIL_EVENTS[input.event];
   const lines = [
-    `VornexChain — ${meta.label}`,
+    `Recoverly — ${meta.label}`,
     "",
     input.headline || meta.headline,
     "",
@@ -1033,7 +1033,7 @@ export function renderEmailText(input: RenderEmailInput): string {
     lines.push("");
     for (const d of input.details) lines.push(`${d.label}: ${d.value}`);
   }
-  if (input.about) lines.push("", "About VornexChain", input.about);
+  if (input.about) lines.push("", "About Recoverly", input.about);
   if (input.features?.length) {
     lines.push("", "What you can do");
     for (const f of input.features) lines.push(`• ${f.title}: ${f.body}`);
@@ -1097,14 +1097,14 @@ export function sampleReferralPromo(baseUrl: string): EmailReferralPromo {
 
 /** Welcome email content shared by live sends and the admin template gallery. */
 export const WELCOME_ABOUT =
-  "VornexChain is an all-in-one financial ecosystem that brings global markets, managed auto-trading plans, AI-driven SpotGride Bots and instant transfers together in one secure account. Start with as little as $50 and let our systems work for you around the clock.";
+  "Recoverly is an all-in-one financial ecosystem that brings global markets, managed auto-trading plans, AI-driven Recoverly Bots and instant transfers together in one secure account. Start with as little as $50 and let our systems work for you around the clock.";
 
 export const WELCOME_FEATURES: EmailFeature[] = [
   { title: "Auto Trading Plans", body: "Managed allocations across 15 trade sectors with scheduled payouts and capital returned at cycle end." },
-  { title: "SpotGride Bots", body: "AI-driven strategies that trade around the clock and credit profit automatically." },
+  { title: "Recoverly Bots", body: "AI-driven strategies that trade around the clock and credit profit automatically." },
   { title: "Trade Portfolio", body: "Dedicated Forex, Margin and Futures terminals with live pricing and automatic settlement." },
   { title: "Global Markets", body: "Stocks, ETFs, crypto, commodities and FX from one secure account." },
-  { title: "Instant Transfers", body: "Send funds to any VornexChain member in seconds, fee-transparent." },
+  { title: "Instant Transfers", body: "Send funds to any Recoverly member in seconds, fee-transparent." },
   { title: "Referral Rewards", body: "Earn 5% commission plus cash bonuses for every friend who joins and funds their account." },
 ];
 

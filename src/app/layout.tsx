@@ -9,6 +9,7 @@ import { TranslatorProvider } from "@/components/site/TranslatorProvider";
 import { MaintenanceGate } from "@/components/site/MaintenanceGate";
 import { getPublicConfig } from "@/lib/site-config";
 import { getSettings } from "@/lib/settings";
+import { getLiveChatConfig } from "@/lib/live-chat";
 import { LANGUAGES } from "@/lib/languages";
 import { SEO_BANNER, SITE_URL, SOCIAL_BANNER, absoluteUrl, DEFAULT_KEYWORDS } from "@/lib/seo";
 
@@ -16,12 +17,12 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = await getPublicConfig().catch(() => null);
-  const name = config?.companyName || "VornexChain";
-  const title = config?.companyTitle || `${name} - All-in-One Financial Ecosystem`;
+  const name = config?.companyName || "Recoverly";
+  const title = config?.companyTitle || `${name} - Crypto Trading Exchange`;
   const description =
     config?.description ||
-    "Trade Stocks, Forex, and Crypto Futures with up to 100x leverage on our institutional matching engine.";
-  const favicon = config?.favicon || "/icon.png";
+    "Trade crypto futures, margin, forex, bonds and ETFs. Earn daily percentage income with cloud mining and staking on Recoverly.";
+  const favicon = config?.favicon || "/brand/recoverly-favicon.png";
   const imageAlt = `${name} — ${title}`;
   return {
     metadataBase: new URL(SITE_URL),
@@ -35,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: {
       icon: [{ url: favicon, type: "image/png" }],
       shortcut: favicon,
-      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+      apple: [{ url: "/brand/recoverly-favicon.png", sizes: "180x180", type: "image/png" }],
     },
     manifest: "/manifest.webmanifest",
     keywords: DEFAULT_KEYWORDS,
@@ -50,8 +51,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      site: "@vornexchain",
-      creator: "@vornexchain",
+      site: "@recoverlylive",
+      creator: "@recoverlylive",
       title,
       description,
       images: [{ url: absoluteUrl(SOCIAL_BANNER), alt: imageAlt }],
@@ -73,15 +74,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#05080f",
+  themeColor: "#03110f",
   width: "device-width",
   initialScale: 1,
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [config, settings] = await Promise.all([
+  const [config, settings, chatConfig] = await Promise.all([
     getPublicConfig().catch(() => null),
     getSettings().catch(() => ({}) as Record<string, string>),
+    getLiveChatConfig().catch(() => undefined),
   ]);
   const disabled = new Set(
     (settings.disabled_languages || "")
@@ -112,16 +114,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="min-h-screen bg-ink-950 font-sans text-slate-100 antialiased">
         <ThemeProvider>
           <TranslatorProvider languages={languages} enabled={languagesEnabled}>
-            <Preloader enabled={config?.preloaderEnabled !== false} favicon={config?.favicon || "/icon.png"} />
+            <Preloader enabled={config?.preloaderEnabled !== false} favicon={config?.favicon || "/brand/recoverly-favicon.png"} />
             {children}
             <MaintenanceGate
               enabled={Boolean(config?.maintenance.mode)}
               message={config?.maintenance.message || ""}
               eta={config?.maintenance.eta || ""}
-              companyName={config?.companyName || "VornexChain"}
-              logo={config?.favicon || "/icon.png"}
+              companyName={config?.companyName || "Recoverly"}
+              logo={config?.favicon || "/brand/recoverly-favicon.png"}
             />
-            <SmartsuppChat />
+            <SmartsuppChat config={chatConfig} />
           </TranslatorProvider>
         </ThemeProvider>
       </body>

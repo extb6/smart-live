@@ -14,8 +14,8 @@ const g = globalThis as unknown as GlobalDb;
 
 export const DEFAULT_BOTS = [
   {
-    name: "Vornex Nova",
-    slug: "vornex-nova",
+    name: "Recoverly Nova",
+    slug: "recoverly-nova",
     tagline: "Low-risk momentum scalper for steady daily gains.",
     daily_min: 1.5,
     daily_max: 3.2,
@@ -24,11 +24,11 @@ export const DEFAULT_BOTS = [
     duration: 7,
     duration_type: "days",
     color: "cyan",
-    logo: "/brand/vornex-mark.png",
+    logo: "/brand/recoverly-mark.png",
   },
   {
-    name: "Vornex Pulse",
-    slug: "vornex-pulse",
+    name: "Recoverly Pulse",
+    slug: "recoverly-pulse",
     tagline: "Balanced swing engine tuned for volatile altcoin pairs.",
     daily_min: 2.5,
     daily_max: 4.8,
@@ -37,11 +37,11 @@ export const DEFAULT_BOTS = [
     duration: 14,
     duration_type: "days",
     color: "violet",
-    logo: "/brand/vornex-mark.png",
+    logo: "/brand/recoverly-mark.png",
   },
   {
-    name: "Vornex Apex",
-    slug: "vornex-apex",
+    name: "Recoverly Apex",
+    slug: "recoverly-apex",
     tagline: "High-conviction leveraged strategy for serious capital.",
     daily_min: 4.0,
     daily_max: 6.5,
@@ -50,7 +50,7 @@ export const DEFAULT_BOTS = [
     duration: 30,
     duration_type: "days",
     color: "amber",
-    logo: "/brand/vornex-mark.png",
+    logo: "/brand/recoverly-mark.png",
   },
 ] as const;
 
@@ -67,9 +67,9 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   transfers_enabled: "true",
   plans_enabled: "true",
   referral_pct: "5",
-  admin_email: "admin@vornexchain.pro",
-  email_from: "no-reply@vornexchain.pro",
-  email_from_name: "VornexChain",
+  admin_email: "admin@recoverly.live",
+  email_from: "no-reply@recoverly.live",
+  email_from_name: "Recoverly",
   email_enabled: "true",
   trade_fee_pct: "0.05",
   trade_min_margin: "10",
@@ -81,7 +81,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   bots_enabled: "true",
   referrals_enabled: "true",
   announcement: "",
-  support_email: "support@vornexchain.pro",
+  support_email: "support@recoverly.live",
   address_USDT_TRC20: "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
   address_USDT_ERC20: "0x8Ba1f109551bD432803012645Ac136ddd64DBA72",
   address_BTC: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
@@ -89,18 +89,18 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   address_USDC_ERC20: "0x8Ba1f109551bD432803012645Ac136ddd64DBA72",
 
   // Company / general settings
-  company_name: "VornexChain",
-  company_title: "VornexChain - All-in-One Financial Ecosystem",
-  company_home_url: "https://vornexchain.pro",
+  company_name: "Recoverly",
+  company_title: "Recoverly - Crypto Trading Exchange",
+  company_home_url: "https://recoverly.live",
   company_timezone: "UTC",
   company_location: "London, United Kingdom",
   company_currency: "USD",
-  company_logo: "/images/logo.png",
-  company_favicon: "/icon.png",
+  company_logo: "/brand/recoverly-logo.png",
+  company_favicon: "/brand/recoverly-favicon.png",
   company_description:
-    "Trade Stocks, Forex, and Crypto Futures with up to 100x leverage on our institutional matching engine.",
+    "Trade crypto futures, margin, forex, bonds and ETFs. Earn daily percentage income with cloud mining and staking on Recoverly.",
   company_video_url: "https://www.youtube.com/watch?v=pp6S1eZaO6A",
-  company_email: "support@vornexchain.pro",
+  company_email: "support@recoverly.live",
   company_phone: "+1 (555) 010-2040",
   company_address: "1 Canada Square, Canary Wharf, London",
   company_registration: "Company No. 14892031",
@@ -126,19 +126,31 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   languages_enabled: "true",
   disabled_languages: "",
 
-  // KYC gating
-  kyc_gate_enabled: "false",
-  kyc_required_plans: "false",
-  kyc_required_bots: "false",
-  kyc_required_trading: "false",
-  kyc_required_portfolio: "false",
-  kyc_required_withdrawals: "false",
+  // KYC gating — trading and withdrawals require verified identity by default.
+  kyc_gate_enabled: "true",
+  kyc_required_plans: "true",
+  kyc_required_bots: "true",
+  kyc_required_trading: "true",
+  kyc_required_portfolio: "true",
+  kyc_required_mining: "true",
+  kyc_required_staking: "true",
+  kyc_required_withdrawals: "true",
   kyc_required_transfers: "false",
   kyc_required_deposits: "false",
   kyc_required_ambassador: "true",
   kyc_required_recovery: "false",
   kyc_instructions:
-    "Submit a government-issued photo ID and a selfie. Verification usually completes within one business day.",
+    "Verify your identity with a government-issued photo ID and a selfie before trading, mining, staking or withdrawing. Most submissions are reviewed within 24 hours.",
+
+  // Crypto earning + live chat widget
+  mining_enabled: "true",
+  staking_enabled: "true",
+  live_chat_enabled: "true",
+  live_chat_provider: "smartsupp",
+  live_chat_smartsupp_key: "a00ef1103359347c4d5dc5806dba49021896fae7",
+  live_chat_widget_code: "",
+  live_chat_show_public: "true",
+  live_chat_show_app: "true",
 
   // Fund recovery
   recovery_enabled: "true",
@@ -160,7 +172,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   ambassador_wallet: "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
   ambassador_network: "USDT TRC20",
   ambassador_terms:
-    "Ambassadors represent VornexChain in their community. Approved ambassadors receive a boosted referral commission, exclusive privileges and early access to new products. The submission fee is non-refundable once review begins.",
+    "Ambassadors represent Recoverly in their community. Approved ambassadors receive a boosted referral commission, exclusive privileges and early access to new products. The submission fee is non-refundable once review begins.",
   ambassador_requirements:
     "Verified KYC, an active account in good standing and a genuine audience or community. The review team checks eligibility after your submission fee is confirmed.",
   ambassador_privileges: "",
@@ -259,7 +271,7 @@ async function initSchema(): Promise<void> {
         duration_type TEXT NOT NULL DEFAULT 'days',
         status BOOLEAN NOT NULL DEFAULT TRUE,
         color TEXT NOT NULL DEFAULT 'violet',
-        logo TEXT NOT NULL DEFAULT '/brand/vornex-mark.png',
+        logo TEXT NOT NULL DEFAULT '/brand/recoverly-mark.png',
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       );
 
@@ -573,7 +585,7 @@ async function initSchema(): Promise<void> {
         excerpt TEXT NOT NULL DEFAULT '',
         content TEXT NOT NULL DEFAULT '',
         cover_image TEXT NOT NULL DEFAULT '',
-        author TEXT NOT NULL DEFAULT 'VornexChain Desk',
+        author TEXT NOT NULL DEFAULT 'Recoverly Desk',
         status TEXT NOT NULL DEFAULT 'published',
         published_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -738,12 +750,11 @@ async function initSchema(): Promise<void> {
     await client.query("UPDATE users SET admin_role = 'super_admin' WHERE role = 'admin' AND admin_role = ''");
     await client.query("ALTER TABLE portfolio_trades ADD COLUMN IF NOT EXISTS paused_ms BIGINT NOT NULL DEFAULT 0");
     await client.query("ALTER TABLE portfolio_trades ADD COLUMN IF NOT EXISTS admin_note TEXT NOT NULL DEFAULT ''");
-    // Rebrand legacy Rescron AI defaults stored in settings.
-    await client.query("UPDATE settings SET value = 'admin@vornexchain.pro' WHERE key = 'admin_email' AND value = 'admin@rescron.ai'");
-    await client.query("UPDATE settings SET value = 'VornexChain' WHERE key = 'company_name' AND value IN ('Rescron AI', 'Rescron')");
-    await client.query(
-      "UPDATE settings SET value = 'VornexChain - All-in-One Financial Ecosystem' WHERE key = 'company_title' AND value ILIKE '%rescron%'",
-    );
+    // Rebrand legacy stored settings to Recoverly.
+    await client.query("UPDATE settings SET value = 'admin@recoverly.live' WHERE key = 'admin_email' AND value LIKE '%rescron%' OR key = 'admin_email' AND value LIKE '%vornexchain%'");
+    await client.query("UPDATE settings SET value = 'Recoverly' WHERE key = 'company_name' AND value IN ('Rescron AI','Rescron','VornexChain','Cresti')");
+    await client.query("UPDATE settings SET value = 'Recoverly - Crypto Trading Exchange' WHERE key = 'company_title' AND value NOT LIKE 'Recoverly - Crypto Trading Exchange%'");
+    await client.query("UPDATE settings SET value = 'https://recoverly.live' WHERE key = 'company_home_url' AND (value LIKE '%vornexchain%' OR value LIKE '%rescron%' OR value LIKE '%cresti%')");
     await client.query(
       `UPDATE referral_levels SET bonus_name = CASE level
          WHEN 1 THEN 'First Spark Bonus'
@@ -755,6 +766,120 @@ async function initSchema(): Promise<void> {
        WHERE bonus_name = ''`,
     );
     await client.query("CREATE INDEX IF NOT EXISTS idx_loyalty_tasks_level ON loyalty_tasks(level, sort)");
+
+    // Recoverly exchange enhancements: deposit proof, saved wallets, staking & cloud mining.
+    await client.query("ALTER TABLE deposits ADD COLUMN IF NOT EXISTS proof_url TEXT NOT NULL DEFAULT ''");
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS user_wallets (
+        id SERIAL PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        label TEXT NOT NULL,
+        currency TEXT NOT NULL DEFAULT 'USDT',
+        network TEXT NOT NULL DEFAULT 'TRC20',
+        address TEXT NOT NULL,
+        is_default BOOLEAN NOT NULL DEFAULT FALSE,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_user_wallets_user ON user_wallets(user_id, created_at DESC);
+
+      CREATE TABLE IF NOT EXISTS staking_plans (
+        id SERIAL PRIMARY KEY,
+        slug TEXT UNIQUE NOT NULL,
+        name TEXT NOT NULL,
+        coin TEXT NOT NULL,
+        apr NUMERIC(6,2) NOT NULL,
+        daily_rate NUMERIC(6,2) NOT NULL,
+        min_amount NUMERIC(16,2) NOT NULL DEFAULT 10,
+        max_amount NUMERIC(16,2) NOT NULL DEFAULT 100000,
+        lock_days INTEGER NOT NULL DEFAULT 30,
+        status BOOLEAN NOT NULL DEFAULT TRUE,
+        sort INTEGER NOT NULL DEFAULT 0,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+
+      CREATE TABLE IF NOT EXISTS staking_positions (
+        id SERIAL PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        plan_id INTEGER NOT NULL REFERENCES staking_plans(id),
+        amount NUMERIC(16,2) NOT NULL,
+        apr NUMERIC(6,2) NOT NULL,
+        daily_rate NUMERIC(6,2) NOT NULL,
+        earned NUMERIC(16,2) NOT NULL DEFAULT 0,
+        last_accrued_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        ends_at TIMESTAMPTZ NOT NULL,
+        status TEXT NOT NULL DEFAULT 'active',
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_staking_positions_user ON staking_positions(user_id, status);
+      CREATE INDEX IF NOT EXISTS idx_staking_positions_due ON staking_positions(status, last_accrued_at);
+
+      CREATE TABLE IF NOT EXISTS mining_plans (
+        id SERIAL PRIMARY KEY,
+        slug TEXT UNIQUE NOT NULL,
+        name TEXT NOT NULL,
+        coin TEXT NOT NULL,
+        hashrate TEXT NOT NULL DEFAULT '',
+        daily_rate NUMERIC(6,2) NOT NULL,
+        min_amount NUMERIC(16,2) NOT NULL DEFAULT 10,
+        max_amount NUMERIC(16,2) NOT NULL DEFAULT 100000,
+        duration_days INTEGER NOT NULL DEFAULT 30,
+        status BOOLEAN NOT NULL DEFAULT TRUE,
+        sort INTEGER NOT NULL DEFAULT 0,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+
+      CREATE TABLE IF NOT EXISTS mining_positions (
+        id SERIAL PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        plan_id INTEGER NOT NULL REFERENCES mining_plans(id),
+        amount NUMERIC(16,2) NOT NULL,
+        daily_rate NUMERIC(6,2) NOT NULL,
+        earned NUMERIC(16,2) NOT NULL DEFAULT 0,
+        last_accrued_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        ends_at TIMESTAMPTZ NOT NULL,
+        status TEXT NOT NULL DEFAULT 'active',
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_mining_positions_user ON mining_positions(user_id, status);
+      CREATE INDEX IF NOT EXISTS idx_mining_positions_due ON mining_positions(status, last_accrued_at);
+    `);
+
+    const stakeCount = await client.query<{ count: string }>("SELECT COUNT(*)::text AS count FROM staking_plans");
+    if (Number(stakeCount.rows[0].count) === 0) {
+      const plans = [
+        { slug: "usdt-flex", name: "USDT Flexible Vault", coin: "USDT", apr: 18.5, daily_rate: 0.05, min: 10, max: 100000, lock: 0, sort: 0 },
+        { slug: "btc-stake", name: "Bitcoin Yield Pool", coin: "BTC", apr: 9.2, daily_rate: 0.025, min: 50, max: 50000, lock: 30, sort: 1 },
+        { slug: "eth-stake", name: "Ethereum Validator Pool", coin: "ETH", apr: 12.4, daily_rate: 0.034, min: 50, max: 50000, lock: 30, sort: 2 },
+        { slug: "sol-stake", name: "Solana SuperStake", coin: "SOL", apr: 21.0, daily_rate: 0.058, min: 25, max: 25000, lock: 14, sort: 3 },
+      ];
+      for (const p of plans) {
+        await client.query(
+          `INSERT INTO staking_plans (slug, name, coin, apr, daily_rate, min_amount, max_amount, lock_days, sort)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT (slug) DO NOTHING`,
+          [p.slug, p.name, p.coin, p.apr, p.daily_rate, p.min, p.max, p.lock, p.sort],
+        );
+      }
+    }
+
+    const mineCount = await client.query<{ count: string }>("SELECT COUNT(*)::text AS count FROM mining_plans");
+    if (Number(mineCount.rows[0].count) === 0) {
+      const plans = [
+        { slug: "btc-hash-starter", name: "BTC Hash Starter", coin: "BTC", hashrate: "120 GH/s", daily_rate: 0.65, min: 20, max: 2000, days: 15, sort: 0 },
+        { slug: "btc-hash-pro", name: "BTC Hash Pro", coin: "BTC", hashrate: "850 GH/s", daily_rate: 1.15, min: 200, max: 20000, days: 30, sort: 1 },
+        { slug: "ltc-hash", name: "Litecube Cloud Rig", coin: "LTC", hashrate: "45 MH/s", daily_rate: 0.85, min: 50, max: 10000, days: 30, sort: 2 },
+        { slug: "doge-hash", name: "DogeHash Turbo", coin: "DOGE", hashrate: "1.2 GH/s", daily_rate: 1.4, min: 100, max: 15000, days: 20, sort: 3 },
+      ];
+      for (const p of plans) {
+        await client.query(
+          `INSERT INTO mining_plans (slug, name, coin, hashrate, daily_rate, min_amount, max_amount, duration_days, sort)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT (slug) DO NOTHING`,
+          [p.slug, p.name, p.coin, p.hashrate, p.daily_rate, p.min, p.max, p.days, p.sort],
+        );
+      }
+    }
 
     const botCount = await client.query<{ count: string }>("SELECT COUNT(*)::text AS count FROM bots");
     if (Number(botCount.rows[0].count) === 0) {
@@ -853,14 +978,14 @@ async function initSchema(): Promise<void> {
         { level: 2, title: "Put a Plan to Work", description: "Activate any feature plan.", task_type: "plan_count", target_value: 1, sort: 0 },
         { level: 2, title: "Triple Threat", description: "Open 3 market positions.", task_type: "trade_count", target_value: 3, sort: 1 },
         { level: 3, title: "Half-K Stack", description: "Fund $500 in completed deposits.", task_type: "deposit_total", target_value: 500, sort: 0 },
-        { level: 3, title: "Wake the Portfolio", description: "Activate an SpotGride Bot.", task_type: "bot_count", target_value: 1, sort: 1 },
+        { level: 3, title: "Wake the Portfolio", description: "Activate an Recoverly Bot.", task_type: "bot_count", target_value: 1, sort: 1 },
         { level: 3, title: "Market Reps", description: "Open 8 market positions.", task_type: "trade_count", target_value: 8, sort: 2 },
         { level: 4, title: "Two-K War Chest", description: "Fund $2,000 in completed deposits.", task_type: "deposit_total", target_value: 2000, sort: 0 },
         { level: 4, title: "Double Down", description: "Activate 2 feature plans.", task_type: "plan_count", target_value: 2, sort: 1 },
         { level: 4, title: "Squad Builder", description: "Invite 2 traders who join with your link.", task_type: "referral_count", target_value: 2, sort: 2 },
         { level: 5, title: "Ten-K Treasury", description: "Fund $10,000 in completed deposits.", task_type: "deposit_total", target_value: 10000, sort: 0 },
         { level: 5, title: "Veteran Trader", description: "Open 25 market positions.", task_type: "trade_count", target_value: 25, sort: 1 },
-        { level: 5, title: "Bot Fleet", description: "Activate 3 SpotGride Bots.", task_type: "bot_count", target_value: 3, sort: 2 },
+        { level: 5, title: "Bot Fleet", description: "Activate 3 Recoverly Bots.", task_type: "bot_count", target_value: 3, sort: 2 },
       ];
       for (const t of tasks) {
         await client.query(
@@ -875,7 +1000,7 @@ async function initSchema(): Promise<void> {
     if (Number(ruleCount.rows[0].count) === 0) {
       const rules = [
         { name: "Welcome activation reward", feature_slug: "all", trigger_event: "plan_activation", reward_type: "fixed", amount: 10, percentage: 0, description: "Credited when you activate any feature plan." },
-        { name: "SpotGride Bot launch reward", feature_slug: "ai-bots", trigger_event: "bot_activation", reward_type: "fixed", amount: 15, percentage: 0, description: "Credited on your first SpotGride Bot activation." },
+        { name: "Recoverly Bot launch reward", feature_slug: "ai-bots", trigger_event: "bot_activation", reward_type: "fixed", amount: 15, percentage: 0, description: "Credited on your first Recoverly Bot activation." },
         { name: "First deposit bonus", feature_slug: "all", trigger_event: "first_deposit", reward_type: "fixed", amount: 10, percentage: 0, description: "Credited after your first approved deposit." },
       ];
       for (const r of rules) {
@@ -1007,10 +1132,10 @@ async function initSchema(): Promise<void> {
     if (Number(postCount.rows[0].count) === 0) {
       const posts = [
         {
-          slug: "introducing-spotgride-bots",
-          title: "Introducing SpotGride Bots: managed strategies for every market",
-          excerpt: "Our managed portfolio engine is now called SpotGride Bots — same automated cycles, clearer name, more strategies.",
-          content: "SpotGride Bots are managed strategies that work for you around the clock. Each bot has its own return band, cycle length and minimum allocation, and its earnings are credited on schedule with your capital returned at the end of the cycle.\n\nExplore the SpotGride Bots page from your dashboard to compare strategies, check which loyalty level unlocks them, and activate in a few clicks.",
+          slug: "introducing-recoverly-bots",
+          title: "Introducing Recoverly Bots: managed strategies for every market",
+          excerpt: "Our managed portfolio engine is now called Recoverly Bots — same automated cycles, clearer name, more strategies.",
+          content: "Recoverly Bots are managed strategies that work for you around the clock. Each bot has its own return band, cycle length and minimum allocation, and its earnings are credited on schedule with your capital returned at the end of the cycle.\n\nExplore the Recoverly Bots page from your dashboard to compare strategies, check which loyalty level unlocks them, and activate in a few clicks.",
           cover_image: "/brand/hero/hero-pro.jpg",
         },
         {
@@ -1042,7 +1167,7 @@ async function initSchema(): Promise<void> {
         { title: "Bring 5 new traders", description: "Invite five people who complete registration with your link.", metric: "referrals", target_value: 5, reward: "+2% commission boost", sort: 0 },
         { title: "Grow community activity", description: "Share three official posts in your community channels.", metric: "shares", target_value: 3, reward: "Priority support", sort: 1 },
         { title: "Activate a growth plan", description: "Keep an active plan running for the month.", metric: "plans", target_value: 1, reward: "Early product access", sort: 2 },
-        { title: "Host one AMA or livestream", description: "Represent VornexChain in a live session with your audience.", metric: "events", target_value: 1, reward: "Featured ambassador", sort: 3 },
+        { title: "Host one AMA or livestream", description: "Represent Recoverly in a live session with your audience.", metric: "events", target_value: 1, reward: "Featured ambassador", sort: 3 },
       ];
       for (const t of tasks) {
         await client.query(

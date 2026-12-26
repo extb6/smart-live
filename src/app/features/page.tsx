@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
   title: "Features — Ten markets, one account",
   description:
-    "Explore every VornexChain feature: stocks, ETFs, bonds, commodities, crypto, forex, futures and margin trading — each with its own workflow and interactive simulator.",
+    "Explore every Recoverly feature: stocks, ETFs, bonds, commodities, crypto, forex, futures and margin trading — each with its own workflow and interactive simulator.",
   path: "/features",
   keywords: ["trading features", "stocks and ETFs", "bonds", "commodities", "crypto", "forex", "futures", "margin trading"],
 });

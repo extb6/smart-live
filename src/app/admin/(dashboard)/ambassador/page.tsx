@@ -23,7 +23,7 @@ const METRICS = [
   { value: "referrals", label: "Referred members" },
   { value: "deposits", label: "Deposits (USD)" },
   { value: "plans", label: "Active plans" },
-  { value: "bots", label: "SpotGride Bots" },
+  { value: "bots", label: "Recoverly Bots" },
   { value: "shares", label: "Shares / posts" },
   { value: "events", label: "Events hosted" },
 ];

@@ -108,7 +108,7 @@ export const FEATURES: Feature[] = [
       { label: "Settlement", value: "Instant to available balance" },
     ],
     faqs: [
-      { q: "Do I own the underlying share?", a: "Positions are book-entry exposures held inside your VornexChain account. They track the simulated market price and settle in cash." },
+      { q: "Do I own the underlying share?", a: "Positions are book-entry exposures held inside your Recoverly account. They track the simulated market price and settle in cash." },
       { q: "What is the difference between a stock and an ETF?", a: "A stock is a single company. An ETF is a basket of securities that trades like one share, which spreads risk across many holdings." },
       { q: "Can I hold both at once?", a: "Yes. Your portfolio can mix individual stocks and ETFs, and the allocation view breaks down exposure by asset class." },
       { q: "How is P&L calculated?", a: "For a long, P&L is (exit − entry) × quantity. For a short, the sign is reversed. Fees are shown separately on the ticket." },
@@ -150,8 +150,8 @@ export const FEATURES: Feature[] = [
         icon: Gauge,
       },
       {
-        title: "SpotGride Bot option",
-        body: "Prefer to delegate? The Vornex SpotGride Bots trade a diversified crypto basket for you on a fixed cycle.",
+        title: "Recoverly Bot option",
+        body: "Prefer to delegate? The Recoverly Recoverly Bots trade a diversified crypto basket for you on a fixed cycle.",
         icon: Sparkles,
       },
     ],
@@ -169,7 +169,7 @@ export const FEATURES: Feature[] = [
       { label: "Liquidation", value: "When loss reaches 100% of margin" },
     ],
     faqs: [
-      { q: "Is my crypto held on-chain?", a: "No. Positions are synthetic exposures priced from the VornexChain market simulator, which keeps settlement instant and avoids wallet risk." },
+      { q: "Is my crypto held on-chain?", a: "No. Positions are synthetic exposures priced from the Recoverly market simulator, which keeps settlement instant and avoids wallet risk." },
       { q: "What happens if price moves against me?", a: "Losses reduce your margin. If the position loses 100% of its margin it is liquidated automatically and closed." },
       { q: "Can I use leverage?", a: "Yes — up to 10× on major pairs. Higher leverage lowers the margin required but brings liquidation closer." },
       { q: "Are funding fees charged?", a: "This build uses a simple per-trade fee shown on the ticket instead of periodic funding, so costs are predictable." },

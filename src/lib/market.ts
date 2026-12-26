@@ -199,7 +199,7 @@ export type TradeRow = {
   time: string;
 };
 
-const BOT_NAMES = ["Vornex Nova", "Vornex Pulse", "Vornex Apex"];
+const BOT_NAMES = ["Recoverly Nova", "Recoverly Pulse", "Recoverly Apex"];
 
 export function makeTrades(count = 8, seed = 7): TradeRow[] {
   const rows: TradeRow[] = [];

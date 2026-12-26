@@ -106,7 +106,7 @@ export async function postToTelegram(post: BlogPost): Promise<{ ok: boolean; ski
     if (s.telegram_enabled !== "true" || !s.telegram_bot_token || !s.telegram_channel_id) {
       return { ok: false, skipped: true };
     }
-    const base = (s.company_home_url || "https://vornexchain.pro").replace(/\/$/, "");
+    const base = (s.company_home_url || "https://recoverly.live").replace(/\/$/, "");
     const url = `${base}/blog/${post.slug}`;
     const text = [
       `📢 *${post.title}*`,

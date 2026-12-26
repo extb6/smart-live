@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth";
 import { accrueUser } from "@/lib/profit";
+import { accrueCryptoEarn } from "@/lib/crypto-earn";
 import { settleDueTrades } from "@/lib/portfolio";
 import { sql } from "@/lib/db";
 import { getNotifications, getUnreadCount } from "@/lib/notify";
@@ -18,6 +19,7 @@ export const metadata = {
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
   await accrueUser(user.id).catch(() => {});
+  await accrueCryptoEarn(user.id).catch(() => {});
   await settleDueTrades(user.id).catch(() => {});
   const [fresh, notifications, unread, controls, prefs, config, menu] = await Promise.all([
     sql<{ balance: string }>("SELECT balance FROM users WHERE id = $1", [user.id]),

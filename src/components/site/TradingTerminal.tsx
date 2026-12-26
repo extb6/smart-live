@@ -42,7 +42,7 @@ export function TradingTerminal() {
               <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
             </span>
-            <span className="ml-2 text-xs font-medium text-slate-300">VornexChain Trading Terminal</span>
+            <span className="ml-2 text-xs font-medium text-slate-300">Recoverly Trading Terminal</span>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Live

@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 const TESTIMONIALS = [
   {
     quote:
-      "VornexChain has completely transformed my trading experience. The Xchain AI consistently identifies profitable opportunities I would have missed. My portfolio has grown 340% in just 6 months.",
+      "Recoverly has completely transformed my trading experience. The Xchain AI consistently identifies profitable opportunities I would have missed. My portfolio has grown 340% in just 6 months.",
     name: "Michael Chen",
     role: "Professional Trader - Singapore",
     initials: "MC",
@@ -34,7 +34,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "I recommend VornexChain to all my clients seeking passive income. The regulatory compliance and transparent operations give me confidence in the platform.",
+      "I recommend Recoverly to all my clients seeking passive income. The regulatory compliance and transparent operations give me confidence in the platform.",
     name: "James Nakamura",
     role: "Financial Advisor - Japan",
     initials: "JN",

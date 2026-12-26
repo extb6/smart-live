@@ -27,7 +27,7 @@ export default async function AdminEmailsPage() {
         <p className="eyebrow">Transactional messaging</p>
         <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Email flow &amp; templates</h1>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          {Object.keys(EMAIL_EVENTS).length} premium event templates with the VornexChain logo perfectly sized and aligned.
+          {Object.keys(EMAIL_EVENTS).length} premium event templates with the Recoverly logo perfectly sized and aligned.
           Deposit and withdrawal requests route to the operations inbox and send the member a receipt; every referral,
           plan, bot, trade, security and account event is dispatched automatically. Member emails include the referral
           programme banner and live reward amounts.
@@ -38,7 +38,7 @@ export default async function AdminEmailsPage() {
         <div className="rounded-2xl border border-neon-amber/30 bg-neon-amber/[0.06] px-4 py-3.5 text-xs leading-relaxed text-neon-amber">
           <strong className="font-semibold">Email delivery is not active yet.</strong> No provider credentials are configured, so
           events are recorded in the outbox as <span className="font-mono">queued</span>. Add a Resend API key (verify{" "}
-          <span className="font-mono">vornexchain.pro</span> under Resend → Domains first) or SMTP credentials below, save, then use{" "}
+          <span className="font-mono">recoverly.live</span> under Resend → Domains first) or SMTP credentials below, save, then use{" "}
           <strong className="font-semibold">Send a test email</strong>.
         </div>
       )}
@@ -60,10 +60,10 @@ export default async function AdminEmailsPage() {
         <h2 className="mb-5 flex items-center gap-2 text-sm font-semibold text-white"><Mail className="h-4 w-4 text-brand-bright" /> Delivery configuration</h2>
         <EmailConfigForm
           config={{
-            admin_email: settings.admin_email || "admin@vornexchain.pro",
-            email_from: settings.email_from || "no-reply@vornexchain.pro",
-            email_from_name: settings.email_from_name || "VornexChain",
-            support_email: settings.support_email || "support@vornexchain.pro",
+            admin_email: settings.admin_email || "admin@recoverly.live",
+            email_from: settings.email_from || "no-reply@recoverly.live",
+            email_from_name: settings.email_from_name || "Recoverly",
+            support_email: settings.support_email || "support@recoverly.live",
             email_enabled: settings.email_enabled || "true",
             resend_api_key: settings.resend_api_key || "",
             smtp_host: settings.smtp_host || "",

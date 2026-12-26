@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug).catch(() => null);
-  if (!post) return pageMetadata({ title: "Article not found", description: "Read market insights and trading education on the VornexChain blog.", path: "/blog", noIndex: true });
+  if (!post) return pageMetadata({ title: "Article not found", description: "Read market insights and trading education on the Recoverly blog.", path: "/blog", noIndex: true });
   const description = post.excerpt || post.content.replace(/\s+/g, " ").slice(0, 158);
   return pageMetadata({
     title: post.title,
@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     type: "article",
     publishedTime: post.published_at ? new Date(post.published_at).toISOString() : undefined,
     modifiedTime: post.updated_at ? new Date(post.updated_at).toISOString() : undefined,
-    authors: [post.author || "VornexChain Desk"],
-    keywords: ["blog", "market insights", post.author || "VornexChain Desk"],
+    authors: [post.author || "Recoverly Desk"],
+    keywords: ["blog", "market insights", post.author || "Recoverly Desk"],
   });
 }
 
@@ -109,10 +109,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             image: [absoluteUrl(post.cover_image || SEO_BANNER)],
             datePublished: new Date(post.published_at || post.created_at).toISOString(),
             dateModified: new Date(post.updated_at || post.published_at || post.created_at).toISOString(),
-            author: { "@type": "Person", name: post.author || "VornexChain Desk" },
+            author: { "@type": "Person", name: post.author || "Recoverly Desk" },
             publisher: {
               "@type": "Organization",
-              name: "VornexChain",
+              name: "Recoverly",
               logo: { "@type": "ImageObject", url: absoluteUrl("/images/logo.png") },
             },
             mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(`/blog/${post.slug}`) },

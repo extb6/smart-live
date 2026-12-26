@@ -140,7 +140,7 @@ export default async function AdminRecoveryPage() {
               <div className="mt-3 grid gap-2 text-[11px] sm:grid-cols-3">
                 <div className="rounded-lg border border-white/10 bg-black/25 px-3 py-2">
                   <p className="text-slate-500">Source</p>
-                  <p className="mt-0.5 font-medium text-slate-200">{r.source === "internal" ? "Internal (VornexChain)" : "External"}{r.project_name ? ` · ${r.project_name}` : ""}</p>
+                  <p className="mt-0.5 font-medium text-slate-200">{r.source === "internal" ? "Internal (Recoverly)" : "External"}{r.project_name ? ` · ${r.project_name}` : ""}</p>
                 </div>
                 <div className="rounded-lg border border-white/10 bg-black/25 px-3 py-2">
                   <p className="text-slate-500">Loss date</p>

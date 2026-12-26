@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const inst = getInstrumentBySlug(slug);
-  if (!inst) return pageMetadata({ title: "Market not found", description: "Explore live markets on VornexChain.", path: "/markets", noIndex: true });
+  if (!inst) return pageMetadata({ title: "Market not found", description: "Explore live markets on Recoverly.", path: "/markets", noIndex: true });
   return pageMetadata({
     title: `${inst.symbol} — ${inst.shortName}`,
     description: inst.description,

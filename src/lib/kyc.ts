@@ -2,8 +2,10 @@ import { getSettings } from "./settings";
 
 export const KYC_FEATURES = [
   { key: "kyc_required_plans", feature: "plans", label: "Auto trading plans" },
-  { key: "kyc_required_bots", feature: "bots", label: "SpotGride Bots" },
-  { key: "kyc_required_trading", feature: "trading", label: "Trading terminal" },
+  { key: "kyc_required_bots", feature: "bots", label: "Recoverly Bots" },
+  { key: "kyc_required_trading", feature: "trading", label: "Trading terminals" },
+  { key: "kyc_required_mining", feature: "mining", label: "Cloud mining" },
+  { key: "kyc_required_staking", feature: "staking", label: "Staking pools" },
   { key: "kyc_required_portfolio", feature: "portfolio", label: "Trade Portfolio accounts" },
   { key: "kyc_required_deposits", feature: "deposits", label: "Deposits" },
   { key: "kyc_required_withdrawals", feature: "withdrawals", label: "Withdrawals" },

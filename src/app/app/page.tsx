@@ -174,8 +174,8 @@ export default async function DashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatTile label="Total profit earned" value={money(stats.total_profit)} icon={TrendingUp} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="Since joining" />
-        <StatTile label="Active capital" value={money(stats.active_capital)} icon={CircleDollarSign} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="In SpotGride Bots" />
-        <StatTile label="Active SpotGride Bots" value={String(stats.active_bots)} icon={Bot} accent="text-neon-amber" ring="border-neon-amber/25 bg-neon-amber/10" sub="Running 24/7" />
+        <StatTile label="Active capital" value={money(stats.active_capital)} icon={CircleDollarSign} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="In Recoverly Bots" />
+        <StatTile label="Active Recoverly Bots" value={String(stats.active_bots)} icon={Bot} accent="text-neon-amber" ring="border-neon-amber/25 bg-neon-amber/10" sub="Running 24/7" />
       </div>
 
       {/* Trade Portfolio highlight */}
@@ -320,12 +320,12 @@ export default async function DashboardPage() {
 
         <Panel
           title="Active positions"
-          subtitle="Your running SpotGride Bots."
+          subtitle="Your running Recoverly Bots."
           icon={Bot}
           action={<Link href="/app/bots" className="flex items-center gap-1 text-xs text-neon-cyan hover:text-neon-cyan/80">Manage <ChevronRight className="h-3.5 w-3.5" /></Link>}
         >
           {acts.length === 0 ? (
-            <EmptyState icon={Bot} title="No bots activated yet" description="Launch a SpotGride Bot to start earning automated returns." action={<Link href="/app/bots" className="btn-primary px-4 py-2 text-xs">Browse SpotGride Bots</Link>} />
+            <EmptyState icon={Bot} title="No bots activated yet" description="Launch a Recoverly Bot to start earning automated returns." action={<Link href="/app/bots" className="btn-primary px-4 py-2 text-xs">Browse Recoverly Bots</Link>} />
           ) : (
             <div className="space-y-3">
               {acts.map((a) => {

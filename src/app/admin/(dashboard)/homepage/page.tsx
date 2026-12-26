@@ -25,7 +25,7 @@ export default async function AdminHomepagePage() {
         <p className="eyebrow">Website content</p>
         <h1 className="mt-1 text-2xl font-bold text-white">Homepage editor</h1>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Edit the hero, intro, video, plan section headings, SpotGride Bots copy, why-choose cards and closing call to
+          Edit the hero, intro, video, plan section headings, Recoverly Bots copy, why-choose cards and closing call to
           action. Changes go live on the next page load.
         </p>
       </div>
@@ -128,7 +128,7 @@ export default async function AdminHomepagePage() {
         </section>
 
         <section className="neon-card max-w-4xl p-5 sm:p-6">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-bright">SpotGride Bots section</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-bright">Recoverly Bots section</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="label">Section title</span>

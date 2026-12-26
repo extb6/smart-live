@@ -30,11 +30,11 @@ import { getPublicConfig, getNavSectors } from "@/lib/site-config";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About VornexChain — Our team, offices and data centres",
+  title: "About Recoverly — Our team, offices and data centres",
   description:
-    "Learn about VornexChain: our mission, leadership and teams, London head office, global data centres, roadmap and the technology behind our all-in-one financial ecosystem.",
+    "Learn about Recoverly: our mission, leadership and teams, London head office, global data centres, roadmap and the technology behind our all-in-one financial ecosystem.",
   path: "/about",
-  keywords: ["About VornexChain", "VornexChain team", "VornexChain offices", "data centres", "company roadmap"],
+  keywords: ["About Recoverly", "Recoverly team", "Recoverly offices", "data centres", "company roadmap"],
 });
 
 const STATS = [
@@ -91,7 +91,7 @@ const TEAMS = [
   },
   {
     name: "Data & AI",
-    focus: "Xchain models, risk signals and SpotGride strategies",
+    focus: "Xchain models, risk signals and Recoverly strategies",
     initials: "DA",
     color: "from-fuchsia-400 to-pink-500",
     size: "21 researchers",
@@ -139,7 +139,7 @@ const ROADMAP = [
   {
     period: "2024 · Q1",
     title: "Founded in London",
-    body: "VornexChain is established with a simple goal: bring institutional-grade execution and automation to every investor.",
+    body: "Recoverly is established with a simple goal: bring institutional-grade execution and automation to every investor.",
     status: "Completed",
     icon: Building2,
   },
@@ -152,7 +152,7 @@ const ROADMAP = [
   },
   {
     period: "2025 · Q2",
-    title: "SpotGride Bots",
+    title: "Recoverly Bots",
     body: "Introduced managed strategies with defined cycles, scheduled payouts and transparent performance tracking.",
     status: "Completed",
     icon: Cpu,
@@ -214,7 +214,7 @@ export default async function AboutPage() {
   ]);
   const address = config?.address || OFFICES[0].value;
   const location = config?.location || "London, United Kingdom";
-  const email = config?.email || "support@vornexchain.pro";
+  const email = config?.email || "support@recoverly.live";
   const phone = config?.phone || "+1 (555) 010-2040";
   const primaryHref = user ? "/app" : "/register";
 
@@ -240,7 +240,7 @@ export default async function AboutPage() {
               <span className="text-slate-300">About us</span>
             </nav>
             <p className="mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-vx-primary">
-              About VornexChain
+              About Recoverly
             </p>
             <h1 className="mt-3 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-[56px]">
               We build the infrastructure behind{" "}
@@ -249,7 +249,7 @@ export default async function AboutPage() {
               </span>
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-vx-mutedfg sm:text-base">
-              VornexChain is an all-in-one financial ecosystem that combines autonomous SpotGride Bot management with
+              Recoverly is an all-in-one financial ecosystem that combines autonomous Recoverly Bot management with
               direct access to global markets — stocks, ETFs, bonds, commodities, crypto, forex, futures and margin
               trading — from a single account.
             </p>
@@ -272,7 +272,7 @@ export default async function AboutPage() {
             <div className="relative overflow-hidden rounded-3xl border border-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
               <img
                 src="/images/about/head-office.jpg"
-                alt="VornexChain head office at Canary Wharf, London"
+                alt="Recoverly head office at Canary Wharf, London"
                 className="h-[300px] w-full object-cover sm:h-[380px] lg:h-[430px]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-transparent" />
@@ -324,7 +324,7 @@ export default async function AboutPage() {
                 investor.
               </p>
               <p>
-                From a single dashboard you can allocate capital to managed SpotGride strategies, open leveraged
+                From a single dashboard you can allocate capital to managed Recoverly strategies, open leveraged
                 positions across asset classes, and move funds between your wallet and the markets without friction.
               </p>
               <p>
@@ -349,7 +349,7 @@ export default async function AboutPage() {
               <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">One account. Every market.</h2>
               <ul className="mt-5 space-y-3">
                 {[
-                  "SpotGride Bots with defined cycles and scheduled profit accrual",
+                  "Recoverly Bots with defined cycles and scheduled profit accrual",
                   "A multi-asset trading terminal with isolated margin and 40+ markets",
                   "Dedicated Forex, Margin and Futures trade accounts",
                   "Internal transfers, referral rewards, loyalty levels and bonus campaigns",
@@ -435,7 +435,7 @@ export default async function AboutPage() {
             <div className="relative overflow-hidden rounded-3xl border border-white/10">
               <img
                 src="/images/about/head-office.jpg"
-                alt="VornexChain head office building in Canary Wharf, London"
+                alt="Recoverly head office building in Canary Wharf, London"
                 className="h-[320px] w-full object-cover sm:h-[420px]"
                 loading="lazy"
               />
@@ -456,7 +456,7 @@ export default async function AboutPage() {
             <div className="relative overflow-hidden rounded-3xl border border-white/10">
               <img
                 src="/images/about/data-centre.jpg"
-                alt="VornexChain data centre server racks"
+                alt="Recoverly data centre server racks"
                 className="h-[320px] w-full object-cover sm:h-[420px]"
                 loading="lazy"
               />
@@ -509,7 +509,7 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl">
             <p className="eyebrow">Our people</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">The teams behind VornexChain</h2>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">The teams behind Recoverly</h2>
             <p className="mt-4 text-sm leading-relaxed text-vx-mutedfg">
               More than 150 specialists across six disciplines design, build, monitor and support the platform every day.
               We work as one team with a shared obsession: making complex markets simple and safe for our clients.
@@ -519,7 +519,7 @@ export default async function AboutPage() {
           <div className="mt-9 overflow-hidden rounded-3xl border border-white/10">
             <img
               src="/images/about/team.jpg"
-              alt="The VornexChain team collaborating in the London office"
+              alt="The Recoverly team collaborating in the London office"
               className="h-[240px] w-full object-cover sm:h-[360px]"
               loading="lazy"
             />
@@ -549,7 +549,7 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow">Inside VornexChain</p>
+              <p className="eyebrow">Inside Recoverly</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Gallery</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-vx-mutedfg">
                 A look inside our offices, dealing floor and operations centre.
@@ -648,7 +648,7 @@ export default async function AboutPage() {
                 Ready to experience the future of trading?
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-vx-mutedfg">
-                Open an account in minutes, explore managed SpotGride Bots and trade 40+ markets from one dashboard.
+                Open an account in minutes, explore managed Recoverly Bots and trade 40+ markets from one dashboard.
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <Link href={primaryHref} className="btn-primary h-11 px-6 text-sm">

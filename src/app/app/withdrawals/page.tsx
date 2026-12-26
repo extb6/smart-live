@@ -7,6 +7,7 @@ import { money, statusColor, statusLabel } from "@/lib/format";
 import { getPaymentMethods, methodDisplayName } from "@/lib/payment-methods";
 import { getSettings, numSetting } from "@/lib/settings";
 import { cancelWithdrawalAction } from "@/app/actions/wallet";
+import { getSavedWallets } from "@/app/actions/wallets";
 import { WithdrawForm } from "@/components/app/WithdrawForm";
 import { EmptyState, Panel, StatTile } from "@/components/ui/DashboardUI";
 import type { Withdrawal } from "@/lib/types";
@@ -16,7 +17,7 @@ export const dynamic = "force-dynamic";
 
 export default async function WithdrawalsPage() {
   const user = await requireUser();
-  const [controls, methods, settings, res] = await Promise.all([
+  const [controls, methods, settings, res, wallets] = await Promise.all([
     getControls(),
     getPaymentMethods("withdrawal"),
     getSettings(),
@@ -25,6 +26,7 @@ export default async function WithdrawalsPage() {
        FROM withdrawals WHERE user_id = $1 ORDER BY created_at DESC`,
       [user.id],
     ),
+    getSavedWallets(user.id),
   ]);
   const withdrawals = res.rows;
   const pendingTotal = withdrawals.filter((w) => w.status === "pending").reduce((s, w) => s + w.amount, 0);
@@ -60,6 +62,7 @@ export default async function WithdrawalsPage() {
               icon: m.icon,
             }))}
             globalFeePct={globalFeePct}
+            wallets={wallets}
           />
           <div className="mt-5 flex gap-2 rounded-xl border border-white/10 bg-white/[0.02] p-3 text-[11px] leading-relaxed text-slate-400">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-neon-amber" />

@@ -64,7 +64,7 @@ function RequestProgress({
             <span className={`badge ${statusBadge(req.status)}`}>{RECOVERY_STATUS_LABEL[req.status] ?? req.status}</span>
           </div>
           <p className="mt-1 text-xs text-slate-400">
-            {req.source === "internal" ? "VornexChain platform" : req.project_name || "External project"} ·{" "}
+            {req.source === "internal" ? "Recoverly platform" : req.project_name || "External project"} ·{" "}
             {money(req.amount)} lost · submitted {new Date(req.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
           </p>
         </div>

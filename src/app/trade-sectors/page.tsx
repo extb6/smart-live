@@ -23,7 +23,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
   title: "Trade Sectors",
-  description: "Browse every VornexChain trade sector — stocks & ETFs, crypto assets, real estate, fixed income, commodities, business & startups, arts & collectibles, gaming & esports and cash & savings.",
+  description: "Browse every Recoverly trade sector — stocks & ETFs, crypto assets, real estate, fixed income, commodities, business & startups, arts & collectibles, gaming & esports and cash & savings.",
   path: "/trade-sectors",
   keywords: ["trade sectors", "sector investing", "stocks and ETFs", "real estate investing", "commodities"],
 });
@@ -128,7 +128,7 @@ export default async function TradeSectorsPage() {
             </span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-vx-mutedfg sm:text-base">
-            Nine market sectors, one unified account. Explore every corner of the VornexChain ecosystem — from liquid
+            Nine market sectors, one unified account. Explore every corner of the Recoverly ecosystem — from liquid
             global equities and 24/7 crypto to private markets and alternative assets.
           </p>
         </div>
@@ -168,7 +168,7 @@ export default async function TradeSectorsPage() {
           <div>
             <h2 className="text-2xl font-bold text-white sm:text-3xl">Ready to trade every sector?</h2>
             <p className="mt-2 text-sm text-vx-mutedfg">
-              Open an account in minutes or sign in to your existing VornexChain dashboard.
+              Open an account in minutes or sign in to your existing Recoverly dashboard.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">

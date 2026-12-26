@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: page.title,
     description: page.intro,
     path: `/${slug}`,
-    keywords: [page.title, page.eyebrow, "VornexChain", page.slug],
+    keywords: [page.title, page.eyebrow, "Recoverly", page.slug],
   });
 }
 
@@ -88,8 +88,8 @@ export default async function SiteInfoPage({ params }: { params: Promise<{ slug:
               <p className="text-sm font-semibold text-white">Prefer email?</p>
               <p className="mt-1 text-sm text-vx-mutedfg">
                 Write to{" "}
-                <a href="mailto:support@vornexchain.pro" className="text-vx-accent underline underline-offset-2">
-                  support@vornexchain.pro
+                <a href="mailto:support@recoverly.live" className="text-vx-accent underline underline-offset-2">
+                  support@recoverly.live
                 </a>{" "}
                 and our team will get back to you.
               </p>

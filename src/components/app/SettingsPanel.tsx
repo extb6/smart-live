@@ -251,7 +251,7 @@ export function SettingsPanel({
             <PrefsForm prefs={prefs}>
               <Toggle name="notify_trades" label="Trade updates" hint="Order opened, closed and liquidation alerts" checked={prefs.notify_trades !== "false"} />
               <Toggle name="notify_wallet" label="Wallet & transfers" hint="Deposits, withdrawals, confirmations and incoming transfers" checked={prefs.notify_wallet !== "false"} />
-              <Toggle name="notify_bots" label="SpotGride Bot payouts" hint="Bot profit credits and cycle completions" checked={prefs.notify_bots !== "false"} />
+              <Toggle name="notify_bots" label="Recoverly Bot payouts" hint="Bot profit credits and cycle completions" checked={prefs.notify_bots !== "false"} />
               <Toggle name="notify_security" label="Security alerts" hint="Password changes and account status changes" checked={prefs.notify_security !== "false"} />
               <Toggle name="notify_announcements" label="Announcements" hint="Platform news and broadcasts" checked={prefs.notify_announcements !== "false"} />
             </PrefsForm>

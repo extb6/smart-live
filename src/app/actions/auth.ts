@@ -73,8 +73,8 @@ export async function registerAction(_prev: ActionState, formData: FormData): Pr
   await sendVerificationEmail({ id: user.id, name, email }).catch(() => {});
   await notifyUser(user.id, {
     kind: "account",
-    title: "Welcome to VornexChain",
-    body: "Your account is ready. Explore 40+ markets, activate an SpotGride Bot or make your first deposit.",
+    title: "Welcome to Recoverly",
+    body: "Your account is ready. Explore 40+ markets, activate an Recoverly Bot or make your first deposit.",
     link: "/app",
     email: {
       event: "welcome",
@@ -141,7 +141,7 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
   const when = new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
   await sendUserEmail(user.id, {
     event: "login_alert",
-    headline: "New sign-in to your VornexChain account.",
+    headline: "New sign-in to your Recoverly account.",
     details: [
       { label: "Account", value: user.email },
       { label: "Time", value: when },

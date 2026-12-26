@@ -99,6 +99,9 @@ export default async function AdminKycPage({
             />
             <div>
               <p className="label">Features that require verified KYC</p>
+              <p className="mb-2 text-[11px] leading-relaxed text-slate-500">
+                Checked features are blocked for unverified users. Unchecked features remain accessible to users who have not completed KYC — turn on the master switch above to enforce these rules.
+              </p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {KYC_FEATURES.map((f) => (
                   <CheckRow key={f.key} name={f.key} label={f.label} checked={settings[f.key] === "true"} />

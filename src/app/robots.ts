@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "GPTBot",
-        allow: ["/", "/about", "/features", "/plans", "/faqs", "/blog"],
+        allow: ["/", "/about", "/markets", "/earn", "/staking", "/mining", "/calculator", "/convert", "/fees", "/security", "/academy", "/plans", "/faqs", "/blog"],
         disallow: ["/admin", "/app", "/api"],
       },
     ],

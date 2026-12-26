@@ -45,9 +45,9 @@ export function HeroTerminal() {
               <Cpu className="h-4 w-4" />
             </span>
             <div>
-              <p className="text-[13px] font-semibold text-white">Vornex Engine</p>
+              <p className="text-[13px] font-semibold text-white">Recoverly Engine</p>
               <p className="flex items-center gap-1.5 font-mono text-[10px] text-up">
-                <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-up" /> LIVE · 3 SpotGride Bots
+                <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-up" /> LIVE · 3 Recoverly Bots
               </p>
             </div>
           </div>

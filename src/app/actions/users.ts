@@ -181,8 +181,8 @@ export async function adminCreateUserAction(_prev: ActionState, formData: FormDa
 
   await notifyUser(inserted.rows[0].id, {
     kind: "account",
-    title: "Welcome to VornexChain",
-    body: "An account has been created for you by our team. Explore markets, plans and SpotGride Bots from your dashboard.",
+    title: "Welcome to Recoverly",
+    body: "An account has been created for you by our team. Explore markets, plans and Recoverly Bots from your dashboard.",
     link: "/app",
     email: {
       event: "welcome",

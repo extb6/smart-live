@@ -70,7 +70,7 @@ export function featureName(slug: string): string {
   return (
     SECTOR_BY_SLUG.get(slug)?.name ??
     FEATURE_BY_SLUG.get(slug)?.name ??
-    (slug === "ai-bots" ? "SpotGride Bots" : slug.replace(/-/g, " "))
+    (slug === "ai-bots" ? "Recoverly Bots" : slug.replace(/-/g, " "))
   );
 }
 

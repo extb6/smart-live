@@ -39,7 +39,7 @@ export function BotForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="label">Bot name</span>
-          <input name="name" required defaultValue={initial?.name || ""} className="input" placeholder="e.g. Vornex Nova" />
+          <input name="name" required defaultValue={initial?.name || ""} className="input" placeholder="e.g. Recoverly Nova" />
         </label>
         <label className="block">
           <span className="label">Accent color</span>

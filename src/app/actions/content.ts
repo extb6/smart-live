@@ -14,7 +14,7 @@ export async function saveBlogPostAction(_prev: ActionState, formData: FormData)
   const excerpt = String(formData.get("excerpt") || "").trim().slice(0, 400);
   const content = String(formData.get("content") || "").trim();
   const coverImage = String(formData.get("cover_image") || "").trim();
-  const author = String(formData.get("author") || "VornexChain Desk").trim().slice(0, 80);
+  const author = String(formData.get("author") || "Recoverly Desk").trim().slice(0, 80);
   const status = String(formData.get("status") || "published") === "draft" ? "draft" : "published";
   let slug = slugify(String(formData.get("slug") || "") || title);
   if (!title) return { error: "Title is required." };

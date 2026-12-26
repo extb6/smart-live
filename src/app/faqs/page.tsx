@@ -13,9 +13,9 @@ import { breadcrumbJsonLd, absoluteUrl } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
   title: "Frequently Asked Questions",
-  description: "Comprehensive answers about accounts, deposits, withdrawals, plans, SpotGride Bots, Trade Portfolio, KYC, fund recovery, security, troubleshooting and new feature releases.",
+  description: "Comprehensive answers about accounts, deposits, withdrawals, plans, Recoverly Bots, Trade Portfolio, KYC, fund recovery, security, troubleshooting and new feature releases.",
   path: "/faqs",
-  keywords: ["VornexChain FAQ", "withdrawal help", "KYC verification", "fund recovery", "account security"],
+  keywords: ["Recoverly FAQ", "withdrawal help", "KYC verification", "fund recovery", "account security"],
 });
 
 export default async function FaqsPage() {

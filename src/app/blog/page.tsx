@@ -11,9 +11,9 @@ import { getPublishedPosts } from "@/lib/blog";
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
   title: "Blog & Market Insights",
-  description: "Market insights, product updates and trading education from the VornexChain desk.",
+  description: "Market insights, product updates and trading education from the Recoverly desk.",
   path: "/blog",
-  keywords: ["trading blog", "market insights", "trading education", "VornexChain news"],
+  keywords: ["trading blog", "market insights", "trading education", "Recoverly news"],
 });
 
 export default async function BlogIndexPage() {
@@ -34,7 +34,7 @@ export default async function BlogIndexPage() {
           <span className="inline-flex items-center gap-2 rounded-full border border-vx-primary/25 bg-vx-primary/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-vx-primary">
             <Newspaper className="h-3 w-3" /> Insights &amp; updates
           </span>
-          <h1 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">The VornexChain Blog</h1>
+          <h1 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">The Recoverly Blog</h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-vx-mutedfg sm:text-base">
             Market analysis, trading education and platform announcements from our desk — also posted to our Telegram channel.
           </p>

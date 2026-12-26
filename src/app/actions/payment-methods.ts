@@ -7,7 +7,7 @@ import { slugifyMethod, type PaymentCategory, type PaymentDirection, type Paymen
 
 export type ActionState = { error?: string; success?: string };
 
-const DEFAULT_ICON = "/brand/vornex-mark.png";
+const DEFAULT_ICON = "/brand/recoverly-mark.png";
 
 function validIcon(value: string): string {
   const v = value.trim();

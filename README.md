@@ -1,12 +1,21 @@
-# VornexChain — All-in-One Financial Ecosystem
+# Recoverly — Crypto Trading Exchange & Daily Yield Platform
 
-[![CI](https://github.com/extb6/rescron-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/extb6/rescron-ai/actions/workflows/ci.yml)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/extb6/rescron-ai)
+[![CI](https://github.com/extb6/Cresti/actions/workflows/ci.yml/badge.svg)](https://github.com/extb6/Cresti/actions/workflows/ci.yml)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/extb6/Cresti)
 
-![VornexChain landing page](docs/landing.png)
+![Recoverly landing page](docs/landing.png)
 
 
-A modern **Next.js 15 (App Router) + TypeScript + Neon Postgres** full-stack trading platform built under the VornexChain brand (ink-and-blue palette, original logo, favicon and preloader) with neon AI accents. Built to run on **GitHub** and deploy on **Vercel** as a single full-stack app.
+A modern **Next.js 15 (App Router) + TypeScript + Neon Postgres** crypto trading exchange built under the **Recoverly** brand (`recoverly.live`) with a deep emerald-to-navy gradient dark theme, 3D glossy wordmark and app icon. Built to run on **GitHub** and deploy on **Vercel** as a single full-stack app.
+
+## Recoverly highlights
+- **Five dedicated trading desks** — `/app/trade/futures`, `/margin`, `/forex`, `/bonds`, `/etf`, plus the full multi-market terminal at `/app/trade`.
+- **Daily percentage income** — crypto staking pools (`/app/staking`), cloud mining contracts (`/app/mining`), automated bots and managed yield plans with automatic daily accrual.
+- **KYC-gated security** — verified identity required by default for trading and withdrawals; admins choose exactly which features unverified users can access (`/admin/kyc`).
+- **Proof-backed deposits** — users upload a payment receipt before submitting any deposit; admins review the proof in `/admin/deposits`.
+- **Saved withdrawal wallets** — users store preferred addresses by asset/network or paste a one-time destination (`/app/wallets`, `/app/withdrawals`).
+- **Admin live chat widget** — paste any widget embed code or configure a Smartsupp key in `/admin/live-chat`; rendered on public pages and the user dashboard, never in admin.
+- **Exchange pages** — `/earn`, `/staking`, `/mining`, `/calculator`, `/convert`, `/fees`, `/security`, `/academy`, `/markets`.
 
 > ⚠️ **Demo software.** Trading profits are simulated by the app's own logic. It is not connected to a real exchange or payment processor. Do not use it to solicit real funds.
 
@@ -26,7 +35,7 @@ A modern **Next.js 15 (App Router) + TypeScript + Neon Postgres** full-stack tra
 ## Features
 
 ### Public site
-- **Landing page** — animated hero terminal, live market ticker, AI signal feed, portfolio cards, FAQ, VornexChain logo + preloader.
+- **Landing page** — animated hero terminal, live market ticker, AI signal feed, portfolio cards, FAQ, Recoverly logo + preloader.
 - **Feature pages** (`/features` + 10 dedicated pages) — Stocks & ETFs, Crypto Assets, Fixed Income, Commodities, Stocks, Bonds, ETFs, Futures Trading, Margin Trading, Forex Trading. Each has a full explanation, workflow, specs and an **interactive animated simulator**.
 - **Market board** (`/markets`, `/markets/[slug]`) — filter 40+ instruments across 7 asset classes, live chart with 5 ranges, key statistics, 24h range strip, related markets.
 
@@ -89,8 +98,8 @@ You need a Postgres database. Either:
 
 **Option B — local Postgres**
 ```bash
-createdb vornexchain
-export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/vornexchain
+createdb recoverly
+export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/recoverly
 ```
 
 The schema is created automatically on first request (`src/lib/db.ts`), together with the seeded bots, plans and platform settings. No default admin or demo accounts are created.
@@ -107,7 +116,7 @@ Admin sign-in lives at `/admin/login`, separate from the user auth pages. If the
 | --- | --- | --- |
 | `DATABASE_URL` | ✅ | Neon Postgres pooled connection string (or local Postgres URL) |
 | `JWT_SECRET` | ✅ | Long random string used to sign session cookies (`openssl rand -base64 32`) |
-| `ADMIN_EMAIL` | – | Operations inbox for admin email notifications (default `admin@vornexchain.pro`) |
+| `ADMIN_EMAIL` | – | Operations inbox for admin email notifications (default `admin@recoverly.live`) |
 | `CRON_SECRET` | – | If set, Vercel Cron must send `Authorization: Bearer <CRON_SECRET>` to `/api/cron/accrue` |
 
 ## Deploy to Vercel
@@ -188,7 +197,7 @@ src/
 - **Bonuses** (`/app/bonuses`, `/admin/bonuses`): admin defines bonus rules per feature (or all features) with fixed or percentage rewards triggered by plan activation, AI portfolio activation, first/any approved deposit, referral signup or trade profit. Rewards accumulate in `users.bonus_balance` and can be transferred to `users.balance` at any time.
 - **Referrals** (`/app/referrals`, `/admin/referrals`): admin sets referral levels, thresholds, level bonuses and first-deposit commission. Users see their level ladder, multi-level referral tree and referral earnings with one-click transfer to available balance.
 - **Feature plans** (`/app/plans`, `/admin/plans`): every feature has range (`min`–`max`) or fixed (single amount) plans, custom uploaded icon/image, duration, daily returns and an optional referral-level unlock requirement. AI bots support the same icon upload and level gating. Activation, earnings and cycle-end events trigger notifications and emails.
-- **Email flow** (`/admin/emails`): 58 premium, responsive, inline-CSS templates with the VornexChain logo header, preheader text and a branded referral banner showing live commission and level-bonus amounts. The welcome email introduces the company, features, a "start with little capital" guide and four low-entry plans that deep-link to `/plans?plan=<id>`. Covers referrals, deposits, withdrawals, transfers, plans, SpotGride Bots, trade portfolio, spot positions, bonuses, security (including login alerts), KYC, support, fund recovery, Ambassador tasks and announcements. Deposit and withdrawal requests email the operations inbox *and* send the member a receipt. Delivery uses Resend first with automatic SMTP fallback (Nodemailer, STARTTLS/implicit TLS); configure credentials in Admin → Email Flow or environment variables. Without a provider, events are logged in `email_logs` as `queued`.
+- **Email flow** (`/admin/emails`): 58 premium, responsive, inline-CSS templates with the Recoverly logo header, preheader text and a branded referral banner showing live commission and level-bonus amounts. The welcome email introduces the company, features, a "start with little capital" guide and four low-entry plans that deep-link to `/plans?plan=<id>`. Covers referrals, deposits, withdrawals, transfers, plans, Recoverly Bots, trade portfolio, spot positions, bonuses, security (including login alerts), KYC, support, fund recovery, Ambassador tasks and announcements. Deposit and withdrawal requests email the operations inbox *and* send the member a receipt. Delivery uses Resend first with automatic SMTP fallback (Nodemailer, STARTTLS/implicit TLS); configure credentials in Admin → Email Flow or environment variables. Without a provider, events are logged in `email_logs` as `queued`.
 - **Clean status wording**: user-facing approvals show *Approved / Declined / Cancelled* only; balance credits use the admin's review note verbatim, never attributing actions to an administrator. User transaction and earnings lists omit received timestamps.
 
 ## Payment methods, centered alerts & dashboard design
