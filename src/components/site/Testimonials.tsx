@@ -6,21 +6,21 @@ import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 const TESTIMONIALS = [
   {
     quote:
-      "Recoverly has completely transformed my trading experience. The Xchain AI consistently identifies profitable opportunities I would have missed. My portfolio has grown 340% in just 6 months.",
+      "Recoverly has completely transformed my trading experience. Recoverly AI consistently identifies profitable opportunities I would have missed. My portfolio has grown 340% in just 6 months.",
     name: "Michael Chen",
     role: "Professional Trader - Singapore",
     initials: "MC",
   },
   {
     quote:
-      "The passive income from the Premium plan exceeded my expectations. Daily returns are consistent, and withdrawals are truly instant. Best investment platform I have used.",
+      "The passive income from my auto trading plan exceeded my expectations. Daily returns are consistent, and withdrawals are truly instant. Best investment platform I have used.",
     name: "Sarah Williams",
     role: "Investment Analyst - United Kingdom",
     initials: "SW",
   },
   {
     quote:
-      "Started with the Basic plan to test the waters. Within weeks, I upgraded to Classic. The 24/7 support team is incredibly responsive and helpful.",
+      "Started with a starter plan to test the waters. Within weeks, I moved up to a higher tier. The 24/7 support team is incredibly responsive and helpful.",
     name: "David Rodriguez",
     role: "Crypto Enthusiast - United States",
     initials: "DR",
@@ -34,14 +34,14 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "I recommend Recoverly to all my clients seeking passive income. The regulatory compliance and transparent operations give me confidence in the platform.",
+      "I recommend Recoverly to all my clients seeking passive income. The transparent operations and detailed transaction records give me confidence in the platform.",
     name: "James Nakamura",
     role: "Financial Advisor - Japan",
     initials: "JN",
   },
   {
     quote:
-      "The investment calculator helped me plan my strategy perfectly. Now earning consistent daily returns with the Bronze plan. Truly life-changing!",
+      "The investment calculator helped me plan my strategy perfectly. Now earning consistent daily returns with my auto trading plan. Truly life-changing!",
     name: "Lisa Andersson",
     role: "Day Trader - Sweden",
     initials: "LA",

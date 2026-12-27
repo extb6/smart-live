@@ -95,9 +95,18 @@ export function HeroSlides({
         ))}
         <div className="vx-hero-overlay absolute inset-0" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.022)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.022)_1px,transparent_1px)] bg-[size:52px_52px]" />
+        <div className="absolute -left-24 top-1/4 h-72 w-72 rounded-full bg-vx-primary/15 blur-[110px]" />
+        <div className="absolute -right-16 bottom-1/4 h-80 w-80 rounded-full bg-vx-accent/10 blur-[120px]" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-5xl">
+        <span className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-200 backdrop-blur-md sm:text-[11px]">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-vx-primary opacity-75" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-vx-primary" />
+          </span>
+          {c.heroKicker}
+        </span>
         <h1 className="text-[2.7rem] font-black leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
           {c.heroHeading}
           <br />
@@ -131,9 +140,9 @@ export function HeroSlides({
           })}
         </div>
 
-        <div className="mt-8 flex max-w-3xl flex-wrap items-center gap-x-10 gap-y-5">
+        <div className="mt-8 flex max-w-3xl flex-wrap items-center gap-x-8 gap-y-5 sm:gap-x-0 sm:divide-x sm:divide-white/10">
           {stats.map((s) => (
-            <div key={s.label}>
+            <div key={s.label} className="sm:px-7 sm:first:pl-0">
               <p className="text-2xl font-bold text-white md:text-3xl">{s.value}</p>
               <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.2em] text-slate-400">{s.label}</p>
             </div>

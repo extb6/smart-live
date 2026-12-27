@@ -1100,3 +1100,76 @@ html.light .balance-hero .balance-action {
     animation: none;
   }
 }
+
+/* ---------- Home page enhancements ---------- */
+.home-glow {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.65;
+}
+.home-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);
+  opacity: 0.8;
+}
+html.light .home-grid-bg {
+  background-image:
+    linear-gradient(rgba(15, 35, 70, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 35, 70, 0.07) 1px, transparent 1px);
+  opacity: 0.7;
+}
+.home-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+}
+.home-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 217, 140, 0.42);
+  box-shadow: 0 24px 60px -30px rgba(16, 217, 140, 0.45);
+}
+html.light .home-card:hover {
+  box-shadow: 0 20px 50px -28px rgba(15, 35, 70, 0.35);
+}
+@keyframes homeBarGrow {
+  from {
+    transform: scaleY(0.08);
+    opacity: 0.2;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.home-bar {
+  transform-origin: bottom;
+  animation: homeBarGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes homeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.home-float {
+  animation: homeFloat 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-bar,
+  .home-float {
+    animation: none;
+  }
+  .home-card:hover {
+    transform: none;
+  }
+}
