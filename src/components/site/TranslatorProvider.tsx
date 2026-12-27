@@ -48,7 +48,8 @@ export function TranslatorProvider({
   enabled?: boolean;
 }) {
   const pathname = usePathname() || "/";
-  const isAdmin = pathname.startsWith("/admin");
+  // Admin console and the agent workspace have their own UI language — never machine-translate them.
+  const isAdmin = pathname.startsWith("/admin") || pathname.startsWith("/agent");
   const [lang, setLangState] = useState("en");
   const [translating, setTranslating] = useState(false);
   const langRef = useRef("en");

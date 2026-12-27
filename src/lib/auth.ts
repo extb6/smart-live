@@ -68,6 +68,7 @@ export async function getSessionUser(): Promise<User | null> {
 export async function requireUser(): Promise<User> {
   const user = await getSessionUser();
   if (!user) redirect("/login");
+  if (user.role === "agent") redirect("/agent");
   return user;
 }
 
@@ -87,6 +88,21 @@ export async function hasAdminAccount(): Promise<boolean> {
 export async function requireAdmin(): Promise<User> {
   const user = await getSessionUser();
   if (!user) redirect("/admin/login");
-  if (user.role !== "admin") redirect("/app");
+  if (user.role !== "admin") redirect(user.role === "agent" ? "/agent" : "/app");
+  return user;
+}
+
+/** Live-chat agents and administrators can open the agent workspace. */
+export async function requireAgent(): Promise<User> {
+  const user = await getSessionUser();
+  if (!user) redirect("/login?next=/agent");
+  if (user.role !== "agent" && user.role !== "admin") redirect("/app");
+  return user;
+}
+
+/** API-route guard: returns the signed-in user when they are an agent or admin. */
+export async function getAgentUser(): Promise<User | null> {
+  const user = await getSessionUser().catch(() => null);
+  if (!user || (user.role !== "agent" && user.role !== "admin")) return null;
   return user;
 }

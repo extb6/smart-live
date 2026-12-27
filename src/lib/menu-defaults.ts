@@ -167,6 +167,7 @@ export const DEFAULT_ADMIN_MENU: MenuNode[] = [
     ],
   },
   { id: "admin-support", label: "Support", href: "/admin/support", icon: "LifeBuoy", visible: true },
+  { id: "admin-live-chat", label: "Live Chat", href: "/admin/live-chat", icon: "MessageSquare", visible: true },
   {
     id: "admin-settings",
     label: "Settings",

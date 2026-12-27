@@ -29,6 +29,16 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     getMenu("admin").catch(() => undefined),
   ]);
 
+  // Keep Live Chat visible in the admin sidebar even when an older custom menu is stored.
+  const adminNav = menu
+    ? menu.some((item) => item.href === "/admin/live-chat")
+      ? menu
+      : [
+          ...menu,
+          { id: "admin-live-chat", label: "Live Chat", href: "/admin/live-chat", icon: "MessageSquare", visible: true },
+        ]
+    : menu;
+
   return (
     <div className="min-h-screen bg-ink-950">
       <div className="grid-bg pointer-events-none fixed inset-0 opacity-25" />
@@ -46,7 +56,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         logo={config?.favicon || "/icon.png"}
         companyName={config?.companyName}
         avatar={admin.avatar_url || ""}
-        nav={menu}
+        nav={adminNav}
       />
       <main className="relative mx-auto w-full max-w-7xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:py-8 lg:pb-10">
         {children}

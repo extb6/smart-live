@@ -9,6 +9,8 @@ import { MaintenanceGate } from "@/components/site/MaintenanceGate";
 import { getPublicConfig } from "@/lib/site-config";
 import { getSettings } from "@/lib/settings";
 import { LANGUAGES } from "@/lib/languages";
+import { LiveChatWidget } from "@/components/chat/LiveChatWidget";
+import { getChatSettings, toWidgetBoot } from "@/lib/chat/settings";
 import { SEO_BANNER, SITE_URL, SOCIAL_BANNER, absoluteUrl, DEFAULT_KEYWORDS } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -78,10 +80,12 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [config, settings] = await Promise.all([
+  const [config, settings, chatSettings] = await Promise.all([
     getPublicConfig().catch(() => null),
     getSettings().catch(() => ({}) as Record<string, string>),
+    getChatSettings().catch(() => null),
   ]);
+  const chatBoot = chatSettings ? toWidgetBoot(chatSettings) : null;
   const disabled = new Set(
     (settings.disabled_languages || "")
       .split(",")
@@ -120,6 +124,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               companyName={config?.companyName || "Recoverly"}
               logo={config?.favicon || "/brand/recoverly-favicon.png"}
             />
+            {chatBoot?.enabled ? <LiveChatWidget config={chatBoot} /> : null}
           </TranslatorProvider>
         </ThemeProvider>
       </body>

@@ -3,7 +3,7 @@ export type User = {
   name: string;
   username: string;
   email: string;
-  role: "user" | "admin";
+  role: "user" | "admin" | "agent";
   balance: number;
   bonus_balance?: number;
   referral_level?: number;

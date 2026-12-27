@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {
   const user = await getSessionUser().catch(() => null);
-  if (user) redirect(user.role === "admin" ? "/admin" : "/app");
+  if (user) redirect(user.role === "admin" ? "/admin" : user.role === "agent" ? "/agent" : "/app");
   const { ref } = await searchParams;
 
   return (

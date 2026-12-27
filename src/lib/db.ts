@@ -145,12 +145,50 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   // Crypto earning settings
   mining_enabled: "true",
   staking_enabled: "true",
-  live_chat_enabled: "false",
-  live_chat_provider: "none",
+  live_chat_enabled: "true",
+  live_chat_provider: "recoverly",
   live_chat_smartsupp_key: "",
   live_chat_widget_code: "",
   live_chat_show_public: "true",
   live_chat_show_app: "true",
+  live_chat_pages_mode: "all",
+  live_chat_pages: "[]",
+  live_chat_widget_name: "Recoverly Support",
+  live_chat_widget_tagline: "AI + human support · Typically replies instantly",
+  live_chat_company_display_name: "Recoverly",
+  live_chat_icon: "/brand/recoverly-mark.png",
+  live_chat_launcher_text: "Chat with us",
+  live_chat_show_launcher_text: "true",
+  live_chat_accent: "#10d98c",
+  live_chat_accent_2: "#22d3ee",
+  live_chat_position: "right",
+  live_chat_welcome_message:
+    "Hi there 👋 I'm {ai_name}, your Recoverly assistant. Ask me anything about your account, deposits, plans, trading or our services — I'm here to help.",
+  live_chat_offline_message:
+    "Our team is currently offline. Leave your question here and our AI assistant will help right away — a specialist will reply as soon as we're back.",
+  live_chat_ai_enabled: "true",
+  live_chat_ai_name: "Ava",
+  live_chat_ai_role: "Recoverly AI Assistant",
+  live_chat_ai_avatar: "",
+  live_chat_ai_tone:
+    "warm, friendly, respectful, convincing, engaging, understanding, caring, supportive, professional, analytical, advertising and patient",
+  live_chat_ai_greeting: "Hello! Welcome to {company}. I'm {ai_name}. How can I make your day easier?",
+  live_chat_quick_replies:
+    '["How do I deposit funds?","Explore investment plans","How do withdrawals work?","Talk to a human agent"]',
+  live_chat_show_typing_visitor: "true",
+  live_chat_show_typing_agent: "true",
+  live_chat_show_ai_typing: "true",
+  live_chat_handoff_enabled: "true",
+  live_chat_collect_email: "true",
+  live_chat_auto_handoff_after: "2",
+  live_chat_notify_new_visitor: "true",
+  live_chat_notify_navigation: "true",
+  live_chat_notify_messages: "true",
+  live_chat_sound_enabled: "true",
+  live_chat_push_enabled: "true",
+  live_chat_vapid_public: "",
+  live_chat_vapid_private: "",
+  live_chat_ai_model: "",
 
   // Fund recovery
   recovery_enabled: "true",
@@ -699,7 +737,203 @@ async function initSchema(): Promise<void> {
       );
     `);
 
+    // Recoverly Live Chat — visitors, conversations, messages, events, agents and push.
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS chat_visitors (
+        id TEXT PRIMARY KEY,
+        user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        name TEXT NOT NULL DEFAULT '',
+        email TEXT NOT NULL DEFAULT '',
+        ip TEXT NOT NULL DEFAULT '',
+        country TEXT NOT NULL DEFAULT '',
+        region TEXT NOT NULL DEFAULT '',
+        city TEXT NOT NULL DEFAULT '',
+        latitude DOUBLE PRECISION,
+        longitude DOUBLE PRECISION,
+        timezone TEXT NOT NULL DEFAULT '',
+        device_type TEXT NOT NULL DEFAULT 'desktop',
+        browser TEXT NOT NULL DEFAULT '',
+        os TEXT NOT NULL DEFAULT '',
+        user_agent TEXT NOT NULL DEFAULT '',
+        language TEXT NOT NULL DEFAULT 'en',
+        referrer TEXT NOT NULL DEFAULT '',
+        landing_page TEXT NOT NULL DEFAULT '',
+        current_page TEXT NOT NULL DEFAULT '/',
+        current_page_title TEXT NOT NULL DEFAULT '',
+        is_online BOOLEAN NOT NULL DEFAULT TRUE,
+        is_typing BOOLEAN NOT NULL DEFAULT FALSE,
+        typing_until TIMESTAMPTZ,
+        first_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        last_active_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        returned_at TIMESTAMPTZ,
+        left_at TIMESTAMPTZ,
+        visit_count INTEGER NOT NULL DEFAULT 1,
+        total_active_seconds INTEGER NOT NULL DEFAULT 0,
+        current_visit_id TEXT NOT NULL DEFAULT '',
+        metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_chat_visitors_online ON chat_visitors(is_online, last_seen_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_chat_visitors_seen ON chat_visitors(last_seen_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_chat_visitors_email ON chat_visitors(email);
+
+      CREATE TABLE IF NOT EXISTS chat_visits (
+        id TEXT PRIMARY KEY,
+        visitor_id TEXT NOT NULL REFERENCES chat_visitors(id) ON DELETE CASCADE,
+        started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        ended_at TIMESTAMPTZ,
+        exit_page TEXT NOT NULL DEFAULT '',
+        duration_seconds INTEGER NOT NULL DEFAULT 0,
+        pages_count INTEGER NOT NULL DEFAULT 0,
+        referrer TEXT NOT NULL DEFAULT '',
+        ip TEXT NOT NULL DEFAULT '',
+        user_agent TEXT NOT NULL DEFAULT '',
+        device_type TEXT NOT NULL DEFAULT 'desktop',
+        browser TEXT NOT NULL DEFAULT '',
+        os TEXT NOT NULL DEFAULT '',
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_chat_visits_visitor ON chat_visits(visitor_id, started_at DESC);
+
+      CREATE TABLE IF NOT EXISTS chat_visitor_pages (
+        id BIGSERIAL PRIMARY KEY,
+        visitor_id TEXT NOT NULL REFERENCES chat_visitors(id) ON DELETE CASCADE,
+        visit_id TEXT NOT NULL,
+        path TEXT NOT NULL,
+        title TEXT NOT NULL DEFAULT '',
+        entered_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        left_at TIMESTAMPTZ,
+        duration_seconds INTEGER NOT NULL DEFAULT 0,
+        seq INTEGER NOT NULL DEFAULT 0
+      );
+      CREATE INDEX IF NOT EXISTS idx_chat_visitor_pages_visitor ON chat_visitor_pages(visitor_id, entered_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_chat_visitor_pages_visit ON chat_visitor_pages(visit_id, entered_at DESC);
+
+      CREATE TABLE IF NOT EXISTS chat_conversations (
+        id BIGSERIAL PRIMARY KEY,
+        public_id TEXT UNIQUE NOT NULL,
+        visitor_id TEXT NOT NULL REFERENCES chat_visitors(id) ON DELETE CASCADE,
+        status TEXT NOT NULL DEFAULT 'ai',
+        assigned_agent_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        assigned_at TIMESTAMPTZ,
+        language TEXT NOT NULL DEFAULT 'en',
+        subject TEXT NOT NULL DEFAULT '',
+        priority TEXT NOT NULL DEFAULT 'normal',
+        ai_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+        handoff_requested_at TIMESTAMPTZ,
+        handoff_reason TEXT NOT NULL DEFAULT '',
+        agent_typing_until TIMESTAMPTZ,
+        agent_typing_id INTEGER,
+        last_message_at TIMESTAMPTZ,
+        last_message_preview TEXT NOT NULL DEFAULT '',
+        last_sender_type TEXT NOT NULL DEFAULT '',
+        unread_agent_count INTEGER NOT NULL DEFAULT 0,
+        unread_visitor_count INTEGER NOT NULL DEFAULT 0,
+        visitor_rating INTEGER,
+        visitor_feedback TEXT NOT NULL DEFAULT '',
+        tags TEXT[] NOT NULL DEFAULT '{}',
+        closed_at TIMESTAMPTZ,
+        closed_by INTEGER,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_chat_conversations_visitor ON chat_conversations(visitor_id, updated_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_chat_conversations_status ON chat_conversations(status, updated_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_chat_conversations_agent ON chat_conversations(assigned_agent_id, status);
+
+      CREATE TABLE IF NOT EXISTS chat_messages (
+        id BIGSERIAL PRIMARY KEY,
+        public_id TEXT UNIQUE NOT NULL,
+        conversation_id BIGINT NOT NULL REFERENCES chat_conversations(id) ON DELETE CASCADE,
+        sender_type TEXT NOT NULL DEFAULT 'visitor',
+        sender_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        sender_name TEXT NOT NULL DEFAULT '',
+        content TEXT NOT NULL DEFAULT '',
+        english_text TEXT NOT NULL DEFAULT '',
+        visitor_text TEXT NOT NULL DEFAULT '',
+        language TEXT NOT NULL DEFAULT 'en',
+        translated BOOLEAN NOT NULL DEFAULT FALSE,
+        translation_error TEXT NOT NULL DEFAULT '',
+        kind TEXT NOT NULL DEFAULT 'text',
+        client_id TEXT NOT NULL DEFAULT '',
+        meta JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        delivered_at TIMESTAMPTZ,
+        read_at TIMESTAMPTZ
+      );
+      CREATE INDEX IF NOT EXISTS idx_chat_messages_conversation ON chat_messages(conversation_id, id);
+      CREATE INDEX IF NOT EXISTS idx_chat_messages_created ON chat_messages(created_at DESC);
+
+      CREATE TABLE IF NOT EXISTS chat_events (
+        id BIGSERIAL PRIMARY KEY,
+        type TEXT NOT NULL,
+        conversation_id BIGINT,
+        visitor_id TEXT,
+        actor_type TEXT NOT NULL DEFAULT 'system',
+        actor_id INTEGER,
+        payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_chat_events_created ON chat_events(id DESC);
+      CREATE INDEX IF NOT EXISTS idx_chat_events_visitor ON chat_events(visitor_id, id DESC);
+
+      CREATE TABLE IF NOT EXISTS chat_agent_presence (
+        user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        status TEXT NOT NULL DEFAULT 'offline',
+        current_view TEXT NOT NULL DEFAULT '',
+        active_conversation_id BIGINT,
+        last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        ip TEXT NOT NULL DEFAULT '',
+        user_agent TEXT NOT NULL DEFAULT '',
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+
+      CREATE TABLE IF NOT EXISTS chat_agent_activity (
+        id BIGSERIAL PRIMARY KEY,
+        agent_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        conversation_id BIGINT,
+        action TEXT NOT NULL,
+        detail TEXT NOT NULL DEFAULT '',
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_chat_agent_activity_created ON chat_agent_activity(created_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_chat_agent_activity_agent ON chat_agent_activity(agent_id, created_at DESC);
+
+      CREATE TABLE IF NOT EXISTS chat_push_subscriptions (
+        id SERIAL PRIMARY KEY,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        endpoint TEXT UNIQUE NOT NULL,
+        p256dh TEXT NOT NULL,
+        auth TEXT NOT NULL,
+        user_agent TEXT NOT NULL DEFAULT '',
+        prefs JSONB NOT NULL DEFAULT '{"new_visitor":true,"visitor_returned":true,"new_message":true,"handoff":true,"navigation":true,"sound":true}'::jsonb,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        last_used_at TIMESTAMPTZ,
+        failure_count INTEGER NOT NULL DEFAULT 0
+      );
+      CREATE INDEX IF NOT EXISTS idx_chat_push_user ON chat_push_subscriptions(user_id);
+
+      CREATE TABLE IF NOT EXISTS chat_knowledge (
+        id SERIAL PRIMARY KEY,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL DEFAULT 'General',
+        question TEXT NOT NULL DEFAULT '',
+        keywords TEXT NOT NULL DEFAULT '',
+        answer TEXT NOT NULL,
+        links JSONB NOT NULL DEFAULT '[]'::jsonb,
+        status BOOLEAN NOT NULL DEFAULT TRUE,
+        sort INTEGER NOT NULL DEFAULT 0,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+    `);
+
     // Forward-compatible column additions for existing deployments.
+    await client.query("ALTER TABLE chat_conversations ADD COLUMN IF NOT EXISTS agent_typing_until TIMESTAMPTZ");
+    await client.query("ALTER TABLE chat_conversations ADD COLUMN IF NOT EXISTS agent_typing_id INTEGER");
     await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'active'");
     await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS bonus_balance NUMERIC(16,2) NOT NULL DEFAULT 0");
     await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS referral_level INTEGER NOT NULL DEFAULT 0");

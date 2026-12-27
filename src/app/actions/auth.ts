@@ -133,6 +133,10 @@ export async function loginAction(_prev: ActionState, formData: FormData): Promi
     return { error: "This account has been suspended. Contact support." };
   }
   await createSession({ id: user.id, role: user.role, email: user.email });
+  if (user.role === "agent") {
+    if (next && next.startsWith("/") && !next.startsWith("//")) redirect(next);
+    redirect("/agent");
+  }
   await accrueUser(user.id).catch(() => {});
   await syncReferralLevel(user.id).catch(() => {});
   // Security alert for every successful sign-in.
@@ -156,5 +160,6 @@ export async function logoutAction(): Promise<void> {
   const user = await getSessionUser().catch(() => null);
   await destroySession();
   if (user?.role === "admin") redirect("/admin/login");
+  if (user?.role === "agent") redirect("/login?next=/agent");
   redirect("/");
 }

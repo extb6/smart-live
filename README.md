@@ -70,6 +70,12 @@ A modern **Next.js 15 (App Router) + TypeScript + Neon Postgres** crypto trading
 - **Markets** (`/admin/markets`) — open/close individual instruments and toggle featured markets; closed markets are blocked from new orders immediately.
 - **Settings** (`/admin/settings`) — trading fee, minimum margin, deposit/withdrawal minimums and fees, stored in Postgres and applied instantly without redeploy.
 
+### Live chat — AI assistant + human agents
+- **Visitor widget** on the public site and user dashboard — AI assistant grounded in a 56-article public knowledge base plus live platform data (fees, limits, plans, bots, staking, mining, payment methods, referrals), 80+ languages with automatic translation, quick replies, human handoff, email capture and typing indicators. It never mentions admin tools or staff-only screens.
+- **Agent workspace** (`/agent`) — installable WhatsApp-style PWA with conversation queue, live visitor insights (location, device, page journey, time on site), internal notes, canned replies, AI reply assistant, presence toggle and real-time alerts.
+- **Admin console** (`/admin/live-chat`) — live inbox with takeover/reassign, agent account CRUD + presence/activity, widget & AI settings with live preview, page display rules, and knowledge base management.
+- **Background push** — Web Push (VAPID) to installed apps and browsers plus periodic background sync, sound and desktop notifications.
+
 ![Trading terminal](docs/trade.png)
 
 ## Tech stack
@@ -78,6 +84,7 @@ A modern **Next.js 15 (App Router) + TypeScript + Neon Postgres** crypto trading
 - [Tailwind CSS 3](https://tailwindcss.com) with a custom neon design system
 - [Neon Postgres](https://neon.tech) via `pg` (works with any Postgres, including local)
 - `jose` (JWT sessions) · `bcryptjs` · `lucide-react`
+- `web-push` (VAPID Web Push for the agent PWA) · `pg`
 - GitHub Actions CI · Vercel Cron
 
 ---
@@ -118,6 +125,47 @@ Admin sign-in lives at `/admin/login`, separate from the user auth pages. If the
 | `JWT_SECRET` | ✅ | Long random string used to sign session cookies (`openssl rand -base64 32`) |
 | `ADMIN_EMAIL` | – | Operations inbox for admin email notifications (default `admin@recoverly.live`) |
 | `CRON_SECRET` | – | If set, Vercel Cron must send `Authorization: Bearer <CRON_SECRET>` to `/api/cron/accrue` |
+| `CHAT_AI_API_KEY` | – | Optional OpenAI-compatible key for natural-language live chat replies (alias: `OPENAI_API_KEY`). Without it the built-in knowledge engine answers instead |
+| `CHAT_AI_MODEL` | – | Model for the optional LLM (default `gpt-4o-mini`; can also be overridden per widget in Admin → Live Chat → Widget & AI) |
+| `CHAT_AI_BASE_URL` | – | OpenAI-compatible base URL (default `https://api.openai.com/v1`) |
+| `VAPID_SUBJECT` | – | Contact for Web Push VAPID, e.g. `mailto:support@recoverly.live` (VAPID keys are generated automatically and stored in settings) |
+
+## Live chat — AI assistant, agent app & admin console
+
+The live chat stack lives in `src/lib/chat/` (server logic), `src/components/chat/` (widget, agent app, admin console), `src/app/api/chat/` (APIs), `src/app/agent/` (agent workspace) and `src/app/admin/(dashboard)/live-chat/` (admin console). All `chat_*` tables are created automatically on first request by `src/lib/db.ts`.
+
+### Visitor widget
+- Mounted once in `src/app/layout.tsx` and shown according to **Admin → Live Chat → Pages & Display** (public site / user dashboard switches, everywhere / include / exclude modes, custom paths with `/*` wildcards). Admin, agent and API routes are always excluded.
+- 80+ languages: visitors pick a language and the widget translates UI microcopy, AI replies and agent messages; incoming messages are translated to English for agents. Switching language re-translates the recent conversation.
+- AI replies come from `src/lib/chat/ai.ts`: greeting/thanks detection, signed-in customer account answers (own data only), budget-based plan suggestions, knowledge-base retrieval over built-in + custom articles, then an optional LLM call (`CHAT_AI_API_KEY` / `OPENAI_API_KEY`) with a strict visitor-safe system prompt. If the provider is unavailable it falls back to the deterministic engine.
+- Handoff: visitors can ask for a human at any time, and repeated unanswered questions trigger an automatic handoff after `autoHandoffAfter` (1–6) fallbacks. The chat moves to the agent waiting queue and agents are alerted.
+- Internal notes, staff names and admin tooling are never returned to the widget; AI replies are sanitised so links only point to internal `/paths` or `mailto:`.
+
+### Agent workspace (`/agent`)
+- Sign in at `/login` with an agent or admin account — agents are redirected to `/agent` (and away from `/user`/admin pages). The workspace is a client app (`src/components/chat/AgentApp.tsx`) backed by `/api/chat/agent/*`.
+- **Chats** tab: queue sorted waiting → assigned → AI, filters (All / Waiting / Mine / Unassigned / AI / Resolved), search, unread badges, typing and online indicators. Open a chat to read the full history with original text alongside translations, claim/take over, reply (auto-translated to the visitor), add internal notes, insert canned replies, use the **AI Reply Assistant** (suggest / improve draft / clarity check / translate), return to AI, send to the waiting queue, resolve/reopen, and assign to another agent (admins).
+- **Visitors** tab: everyone online or seen in the last 24h with current page, location, device, visit count and conversation status. **Alerts** tab: recent events and team activity. **Team** tab (admins): presence, active chats, resolved today and replies for every agent.
+- **Visitor insights** drawer: identity, live time tracking (on site / this visit / this page), first seen, last active, returned/left, location with map link, device/browser/OS/IP (copyable), landing page, referrer, full navigation history grouped by visit and a visit list.
+- **Presence**: Online/Away toggle; the server marks agents offline after ~75 seconds without a sync, and closes stale visitor sessions after ~35 seconds.
+- **Notifications**: in-app toasts with sound, desktop notifications (Notification API) and Web Push. The settings drawer lets each agent enable/disable push per device, choose which events alert them (new messages, handoffs, new/returning visitors, navigation, sound), send a test notification, install the app and sign out.
+
+### Agent PWA & background notifications
+- `public/agent-sw.js` is the service worker (registered as `/agent-sw.js`) and `/api/chat/agent/manifest` is the web app manifest (`start_url: /agent`, standalone, shortcuts for Chats / Visitors / Alerts). Use “Install app” in the header or browser menu; on iOS/iPadOS use Share → Add to Home Screen.
+- Push uses `web-push` with VAPID keys generated automatically on first use and stored in settings (`live_chat_vapid_public` / `live_chat_vapid_private`). `VAPID_SUBJECT` optionally sets the contact. Subscriptions live in `chat_push_subscriptions` with per-event preferences; expired endpoints (404/410) are removed automatically.
+- Foreground polling (`/api/chat/agent/sync` every 4s, open conversation every ~2.6s) pauses when the tab is hidden; Web Push + the service worker’s `periodicsync` pulse cover background alerts. Notification clicks focus an open `/agent` tab and deep-link to `?chat=<id>`.
+
+### Admin console (`/admin/live-chat`)
+- **Inbox & Monitor** — the same agent workspace embedded for admins, including team presence, alerts, takeover, reassign and internal notes. It keeps polling while you use the other tabs.
+- **Team & Agents** — create agent or admin accounts (name, username, email, temporary password, role), edit, suspend/activate (signs the agent out of all devices and removes push subscriptions), delete agents (open chats return to the waiting queue), and review the team activity log.
+- **Widget & AI** — widget name, tagline, company name, launcher text/position, accent colours, icon, welcome/greeting/offline messages, AI name/role/avatar/tone/model, auto-handoff threshold, quick replies, typing toggles, team alert switches and push master switch, with a live widget preview.
+- **Pages & Display** — enable/disable the widget, public site and user dashboard switches, display mode, per-page checkboxes for public and dashboard routes, and custom path rules.
+- **Knowledge Base** — browse the read-only built-in answers, and create/edit/delete custom articles (title, category, question, keywords, answer, links, active flag, sort order). Changes apply to new AI replies immediately.
+
+### Privacy & safety notes
+- Visitor tracking stores IP, approximate geo (from CDN headers or `ipwho.is`), device/browser/OS, referrer, landing page and page journey to help agents. Displayed IPs can be masked; only agents/admins can read visitor profiles.
+- The AI system prompt forbids revealing admin/back-office tools, other customers, or internal procedures, and forbids promising returns. The built-in knowledge base contains public information only.
+- Agent APIs require an agent/admin session; admins-only endpoints (settings, knowledge, agent CRUD, reassign) verify the admin role server-side. Suspended agents are rejected by `getSessionUser`/`getAgentUser`.
+
 
 ## Deploy to Vercel
 
@@ -156,13 +204,19 @@ src/
       bots/                  # Activate & manage AI bots
       deposits/, withdrawals/, transactions/, transfers/, referrals/, profile/
     admin/                   # Admin panel: overview, trading, markets, settings
+      (dashboard)/live-chat/ # Live chat admin console (inbox, team, widget, pages, knowledge)
+    agent/                   # Agent workspace (WhatsApp-style PWA, requires agent/admin role)
     actions/                 # Server Actions (auth, bots, wallet, trade, profile, admin)
+    api/chat/                # Live chat APIs: widget/*, agent/*, admin/*, push/*
     api/markets/             # Live quote feed
     api/markets/history/     # Chart history per symbol/range
     api/health/              # GET /api/health — DB connectivity check
     api/cron/accrue/         # GET /api/cron/accrue — daily profit accrual (cron)
   components/                # Site, app, markets, features and admin UI components
+    chat/                    # LiveChatWidget, AgentApp, AgentThread, AgentVisitorPanel, AgentAiAssist, admin/* tabs
+  public/agent-sw.js         # Service worker for push notifications, background pulse and deep links
   lib/
+    chat/                    # Live chat: service, agent-service, admin-service, ai, assist, knowledge-base, facts, translate, events, settings, pages
     db.ts                    # Neon/pg pool, schema bootstrap + seed
     auth.ts                  # JWT sessions, bcrypt, route guards
     profit.ts                # Daily accrual engine
