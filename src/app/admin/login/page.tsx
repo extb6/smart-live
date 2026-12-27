@@ -30,7 +30,7 @@ export default async function AdminLoginPage({
       title="Admin sign in"
       description="Sign in with your administrator credentials to manage users, payouts and platform controls."
     >
-      <AdminLoginForm next={next} notice={notice} />
+      <AdminLoginForm next={next || (setup === "1" ? "/admin/live-chat?tab=sites" : undefined)} notice={notice} />
     </AdminAuthShell>
   );
 }

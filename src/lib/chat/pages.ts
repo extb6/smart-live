@@ -71,6 +71,8 @@ export function isChatExcludedRoute(pathname: string): boolean {
     path.startsWith("/admin/") ||
     path === "/agent" ||
     path.startsWith("/agent/") ||
+    path === "/embed" ||
+    path.startsWith("/embed/") ||
     path.startsWith("/api/")
   );
 }

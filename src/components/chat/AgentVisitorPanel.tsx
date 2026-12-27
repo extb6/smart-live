@@ -119,6 +119,14 @@ export function AgentVisitorPanel({ detail, onClose }: { detail: ConversationDet
                     <RefreshCw className="h-2.5 w-2.5" /> Returning · {v.visitCount} visits
                   </span>
                 ) : null}
+                {v.siteName ? (
+                  <span
+                    className="inline-flex items-center gap-1 rounded-full border border-violet-400/25 bg-violet-400/10 px-2 py-0.5 text-[10px] font-medium text-violet-200"
+                    title={v.siteDomain ? `Connected website: ${v.siteDomain}` : "Connected website"}
+                  >
+                    <Globe2 className="h-2.5 w-2.5" /> {v.siteName}
+                  </span>
+                ) : null}
               </div>
             </div>
           </div>

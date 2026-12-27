@@ -18,7 +18,13 @@ export function MaintenanceGate({
 }) {
   const pathname = usePathname() || "/";
   if (!enabled) return null;
-  if (pathname.startsWith("/admin") || pathname.startsWith("/login") || pathname.startsWith("/agent")) return null;
+  if (
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/login") ||
+    pathname.startsWith("/agent") ||
+    pathname.startsWith("/embed")
+  )
+    return null;
 
   return (
     <div className="fixed inset-0 z-[195] flex items-center justify-center bg-[#05080f] px-4 text-center">

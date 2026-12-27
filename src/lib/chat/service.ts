@@ -1,6 +1,7 @@
 import { sql } from "../db";
 import { emitChatEvent, getSupportUserIds, sweepStaleVisitors } from "./events";
 import { getChatSettings, toWidgetBoot, type ChatSettings, type ChatWidgetBoot } from "./settings";
+import { getActiveSiteByKey, type ChatSiteRow } from "./sites";
 import { generateAiReply } from "./ai";
 import { getPublicFacts } from "./facts";
 import { getAccountSnapshot } from "./account";
@@ -51,6 +52,7 @@ export type VisitorRow = {
   visit_count: number;
   total_active_seconds: number;
   current_visit_id: string;
+  site_id: number | null;
   metadata: Record<string, unknown>;
   created_at: string;
   updated_at: string;
@@ -74,6 +76,7 @@ export type ConversationRow = {
   last_sender_type: string;
   unread_agent_count: number;
   unread_visitor_count: number;
+  site_id: number | null;
   tags: string[];
   closed_at: string | null;
   created_at: string;
@@ -174,6 +177,8 @@ export type AgentConversationView = {
     isTyping: boolean;
     lastSeenAt: string;
     userId: number | null;
+    siteName: string;
+    siteDomain: string;
   };
 };
 
@@ -319,11 +324,11 @@ async function updateConversationAfterMessage(
   );
 }
 
-async function createConversation(visitorId: string, language: string): Promise<ConversationRow> {
+async function createConversation(visitorId: string, language: string, siteId: number | null = null): Promise<ConversationRow> {
   const res = await sql<ConversationRow>(
-    `INSERT INTO chat_conversations (public_id, visitor_id, status, language, ai_enabled, subject)
-     VALUES ($1,$2,'ai',$3,TRUE,'') RETURNING *`,
-    [newId(), visitorId, normalizeChatLanguage(language)],
+    `INSERT INTO chat_conversations (public_id, visitor_id, status, language, ai_enabled, subject, site_id)
+     VALUES ($1,$2,'ai',$3,TRUE,'',$4) RETURNING *`,
+    [newId(), visitorId, normalizeChatLanguage(language), siteId],
   );
   return res.rows[0];
 }
@@ -455,6 +460,7 @@ async function isAgentTyping(conv: ConversationRow, settings: ChatSettings): Pro
 export type SessionInput = {
   visitorId?: unknown;
   visitId?: unknown;
+  siteKey?: unknown;
   page?: unknown;
   title?: unknown;
   referrer?: unknown;
@@ -480,6 +486,15 @@ export async function registerVisitorSession(input: SessionInput): Promise<Widge
   const timezone = asString(input.timezone, 80);
   const screen = asString(input.screen, 40);
 
+  // Connected websites pass their public embed key; built-in pages do not.
+  const rawSiteKey = asString(input.siteKey, 80).trim();
+  let site: ChatSiteRow | null = null;
+  if (rawSiteKey) {
+    site = await getActiveSiteByKey(rawSiteKey);
+    if (!site) throw new Error("SITE_INACTIVE");
+  }
+  const siteId = site?.id ?? null;
+
   let visitor = await getVisitor(visitorId);
   const isNew = !visitor;
   let isReturning = false;
@@ -495,8 +510,8 @@ export async function registerVisitorSession(input: SessionInput): Promise<Widge
     const res = await sql<VisitorRow>(
       `INSERT INTO chat_visitors
          (id, user_id, name, email, ip, country, region, city, latitude, longitude, timezone, device_type, browser, os, user_agent,
-          language, referrer, landing_page, current_page, current_page_title, is_online, current_visit_id, metadata)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,TRUE,$21,$22::jsonb)
+          language, referrer, landing_page, current_page, current_page_title, is_online, current_visit_id, metadata, site_id)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,TRUE,$21,$22::jsonb,$23)
        RETURNING *`,
       [
         visitorId,
@@ -521,6 +536,7 @@ export async function registerVisitorSession(input: SessionInput): Promise<Widge
         title,
         visitId,
         JSON.stringify({ screen, acceptLanguage: headers.get("accept-language") || "" }),
+        siteId,
       ],
     );
     visitor = res.rows[0];
@@ -559,6 +575,7 @@ export async function registerVisitorSession(input: SessionInput): Promise<Widge
          left_at = NULL,
          visit_count = visit_count + CASE WHEN $20 THEN 1 ELSE 0 END,
          current_visit_id = $21,
+         site_id = COALESCE(site_id, $23),
          metadata = metadata || $22::jsonb,
          last_seen_at = NOW(), last_active_at = NOW(), updated_at = NOW()
        WHERE id = $1
@@ -586,6 +603,7 @@ export async function registerVisitorSession(input: SessionInput): Promise<Widge
         createdVisit,
         visitId,
         JSON.stringify({ screen, acceptLanguage: headers.get("accept-language") || "" }),
+        siteId,
       ],
     );
     visitor = res.rows[0];
@@ -610,7 +628,7 @@ export async function registerVisitorSession(input: SessionInput): Promise<Widge
   let conv = await getActiveConversation(visitorId);
   let welcome: MessageRow | null = null;
   if (!conv) {
-    conv = await createConversation(visitorId, lang);
+    conv = await createConversation(visitorId, lang, siteId);
     welcome = await sendWelcomeMessage(conv, visitor, settings);
   } else if (conv.language !== lang) {
     await sql("UPDATE chat_conversations SET language = $2 WHERE id = $1", [conv.id, lang]);

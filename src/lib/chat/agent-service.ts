@@ -18,6 +18,7 @@ import {
 } from "./service";
 import { asString, getClientIp, newId } from "./utils";
 import { normalizeChatLanguage, translateForVisitor } from "./translate";
+import { getSiteById } from "./sites";
 
 type ConvJoinRow = ConversationRow & {
   visitor_name: string;
@@ -34,6 +35,8 @@ type ConvJoinRow = ConversationRow & {
   visitor_language: string;
   visitor_last_seen_at: string;
   visitor_user_id: number | null;
+  site_name: string | null;
+  site_domain: string | null;
   assigned_agent_name: string | null;
 };
 
@@ -75,6 +78,8 @@ function toConversationView(r: ConvJoinRow): AgentConversationView {
       isTyping: Boolean(r.visitor_typing),
       lastSeenAt: r.visitor_last_seen_at,
       userId: r.visitor_user_id,
+      siteName: r.site_name || "",
+      siteDomain: r.site_domain || "",
     },
   };
 }
@@ -89,6 +94,7 @@ const CONV_JOIN_SELECT = `
   v.device_type AS visitor_device_type, v.browser AS visitor_browser, v.os AS visitor_os,
   v.country AS visitor_country, v.city AS visitor_city, v.language AS visitor_language,
   v.last_seen_at AS visitor_last_seen_at, v.user_id AS visitor_user_id,
+  s.name AS site_name, s.domain AS site_domain,
   a.name AS assigned_agent_name
 `;
 
@@ -232,6 +238,7 @@ export async function syncAgent(agent: User, input: SyncInput): Promise<SyncResu
       `SELECT ${CONV_JOIN_SELECT}
        FROM chat_conversations c
        JOIN chat_visitors v ON v.id = c.visitor_id
+       LEFT JOIN chat_sites s ON s.id = v.site_id
        LEFT JOIN users a ON a.id = c.assigned_agent_id
        WHERE (c.status <> 'closed' OR c.updated_at > NOW() - INTERVAL '48 hours')
        ORDER BY CASE c.status WHEN 'waiting' THEN 0 WHEN 'assigned' THEN 1 ELSE 2 END,
@@ -434,6 +441,8 @@ export type ConversationDetail = {
     totalActiveSeconds: number;
     currentVisitId: string;
     currentPageEnteredAt: string | null;
+    siteName: string;
+    siteDomain: string;
   };
   messages: AgentMessageView[];
   pages: VisitorPageView[];
@@ -450,6 +459,7 @@ export async function getConversationDetail(agent: User, conversationId: number,
   const convRes = await sql<ConvJoinRow>(
     `SELECT ${CONV_JOIN_SELECT}
      FROM chat_conversations c JOIN chat_visitors v ON v.id = c.visitor_id
+     LEFT JOIN chat_sites s ON s.id = v.site_id
      LEFT JOIN users a ON a.id = c.assigned_agent_id
      WHERE c.id = $1`,
     [conversationId],
@@ -552,6 +562,8 @@ export async function getConversationDetail(agent: User, conversationId: number,
       totalActiveSeconds: Number(visitor.total_active_seconds || 0),
       currentVisitId: visitor.current_visit_id,
       currentPageEnteredAt: pages.find((p) => !p.leftAt)?.enteredAt || null,
+      siteName: row.site_name || "",
+      siteDomain: row.site_domain || "",
     },
     messages: msgRes.rows.map(agentMessageView),
     pages,
@@ -625,6 +637,7 @@ export async function getVisitorDetail(visitorId: string): Promise<VisitorDetail
   }));
   const active = convRes.rows.find((c) => c.status !== "closed") || convRes.rows[0];
   const typingFresh = Boolean(visitor.is_typing && visitor.typing_until && new Date(visitor.typing_until).getTime() > Date.now());
+  const site = visitor.site_id ? await getSiteById(visitor.site_id).catch(() => null) : null;
   return {
     visitor: {
       id: visitor.id,
@@ -658,6 +671,8 @@ export async function getVisitorDetail(visitorId: string): Promise<VisitorDetail
       totalActiveSeconds: Number(visitor.total_active_seconds || 0),
       currentVisitId: visitor.current_visit_id,
       currentPageEnteredAt: pages.find((p) => !p.leftAt)?.enteredAt || null,
+      siteName: site?.name || "",
+      siteDomain: site?.domain || "",
     },
     pages,
     visits,

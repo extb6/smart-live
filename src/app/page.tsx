@@ -17,7 +17,8 @@ import { TradeSection } from "@/components/home/TradeSection";
 import { SecuritySection } from "@/components/home/SecuritySection";
 import { WhySection } from "@/components/home/WhySection";
 import { ClosingCta } from "@/components/home/ClosingCta";
-import { getSessionUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { getSessionUser, hasAdminAccount } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { getPublicConfig, getNavSectors, parseHomepage } from "@/lib/site-config";
 import { getRecommendedPlans, getSectorSettings, type Plan } from "@/lib/plans";
@@ -36,6 +37,9 @@ export const metadata = pageMetadata({
 });
 
 export default async function HomePage() {
+  // First-run onboarding: a fresh install starts on the one-time admin setup page.
+  if (!(await hasAdminAccount())) redirect("/admin/setup");
+
   const [user, settings, config, sectors, recommended, sectorRows, quotes] = await Promise.all([
     getSessionUser().catch(() => null),
     getSettings().catch(() => ({}) as Record<string, string>),

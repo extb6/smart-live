@@ -1,26 +1,38 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { BookOpen, ExternalLink, Headset, LayoutTemplate, Loader2, Palette, RefreshCw, Users } from "lucide-react";
+import { BookOpen, ExternalLink, Globe2, Headset, LayoutTemplate, Loader2, Palette, RefreshCw, Users } from "lucide-react";
 import type { AdminChatSettingsView } from "@/lib/chat/admin-service";
 import { AgentApp, type AgentInitialUser } from "./AgentApp";
 import { AdminAppearanceTab } from "./admin/AdminAppearanceTab";
 import { AdminKnowledgeTab } from "./admin/AdminKnowledgeTab";
 import { AdminPagesTab } from "./admin/AdminPagesTab";
+import { AdminSitesTab } from "./admin/AdminSitesTab";
 import { AdminTeamTab } from "./admin/AdminTeamTab";
 
-type AdminTab = "inbox" | "team" | "appearance" | "pages" | "knowledge";
+type AdminTab = "inbox" | "sites" | "team" | "appearance" | "pages" | "knowledge";
 
 const TABS: { id: AdminTab; label: string; short: string; icon: typeof Headset }[] = [
   { id: "inbox", label: "Inbox & Monitor", short: "Inbox", icon: Headset },
+  { id: "sites", label: "Connect Website", short: "Websites", icon: Globe2 },
   { id: "team", label: "Team & Agents", short: "Team", icon: Users },
   { id: "appearance", label: "Widget & AI", short: "Widget", icon: Palette },
   { id: "pages", label: "Pages & Display", short: "Pages", icon: LayoutTemplate },
   { id: "knowledge", label: "Knowledge Base", short: "Knowledge", icon: BookOpen },
 ];
 
-export function AdminLiveChat({ admin }: { admin: AgentInitialUser & { role: string } }) {
-  const [tab, setTab] = useState<AdminTab>("inbox");
+const TAB_IDS: AdminTab[] = ["inbox", "sites", "team", "appearance", "pages", "knowledge"];
+
+export function AdminLiveChat({
+  admin,
+  initialTab = "inbox",
+  appUrl = "",
+}: {
+  admin: AgentInitialUser & { role: string };
+  initialTab?: string;
+  appUrl?: string;
+}) {
+  const [tab, setTab] = useState<AdminTab>(TAB_IDS.includes(initialTab as AdminTab) ? (initialTab as AdminTab) : "inbox");
   const [settings, setSettings] = useState<AdminChatSettingsView | null>(null);
   const [settingsError, setSettingsError] = useState("");
   const [loadingSettings, setLoadingSettings] = useState(false);
@@ -107,6 +119,8 @@ export function AdminLiveChat({ admin }: { admin: AgentInitialUser & { role: str
       <div className={tab === "inbox" ? "block" : "hidden"}>
         <AgentApp initialUser={agentUser} embedded />
       </div>
+
+      {tab === "sites" ? <AdminSitesTab appUrl={appUrl} /> : null}
 
       {tab === "team" ? <AdminTeamTab admin={{ id: admin.id, name: admin.name, role: admin.role }} /> : null}
 

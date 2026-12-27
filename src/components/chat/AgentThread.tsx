@@ -186,6 +186,14 @@ export function AgentThread({
           </div>
           <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-slate-400">
             <span className={visitor.isOnline ? "text-emerald-300" : ""}>{onlineLabel}</span>
+            {visitor.siteName ? (
+              <>
+                <span className="text-slate-600">·</span>
+                <span className="truncate text-violet-200/90" title={visitor.siteDomain ? `Connected website: ${visitor.siteDomain}` : "Connected website"}>
+                  {visitor.siteName}
+                </span>
+              </>
+            ) : null}
             <span className="text-slate-600">·</span>
             <span className="truncate">Viewing {pageLabel(visitor.currentPage)}</span>
           </p>

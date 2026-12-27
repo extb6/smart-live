@@ -12,6 +12,7 @@ export async function POST(req: Request) {
     const data = await registerVisitorSession({
       visitorId: body.visitorId,
       visitId: body.visitId,
+      siteKey: body.siteKey,
       page: body.page,
       title: body.title,
       referrer: body.referrer,

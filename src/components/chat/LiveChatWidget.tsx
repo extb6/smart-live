@@ -157,8 +157,28 @@ function formatDay(iso: string): string {
   return d.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
 }
 
-export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
+export type EmbedWidgetConfig = {
+  siteKey: string;
+  siteName?: string;
+  initialPage?: string;
+  initialTitle?: string;
+  initialReferrer?: string;
+};
+
+export function LiveChatWidget({ config, embed }: { config: ChatWidgetBoot; embed?: EmbedWidgetConfig }) {
+  const isEmbed = Boolean(embed);
+  const siteKey = embed?.siteKey || "";
   const pathname = usePathname() || "/";
+  const [embedPage, setEmbedPage] = useState(embed?.initialPage || "/");
+  const embedTitleRef = useRef(embed?.initialTitle || "");
+  const embedReferrerRef = useRef(embed?.initialReferrer || "");
+  // On connected websites the host page path is passed in by the loader script; storage is
+  // namespaced per site so two connected websites never share a visitor identity.
+  const routePath = isEmbed ? embedPage : pathname;
+  const storeKey = (k: string) => (siteKey ? `${k}:${siteKey}` : k);
+  const kVisitor = storeKey(STORE_VISITOR);
+  const kVisit = storeKey(SESSION_VISIT);
+  const kLang = storeKey(STORE_LANG);
   const [cfg, setCfg] = useState<ChatWidgetBoot>(config);
   const cfgRef = useRef(cfg);
   cfgRef.current = cfg;
@@ -201,8 +221,8 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
   const [emailBarOpen, setEmailBarOpen] = useState(true);
   const [emailNote, setEmailNote] = useState("");
 
-  const pathRef = useRef(pathname);
-  pathRef.current = pathname;
+  const pathRef = useRef(routePath);
+  pathRef.current = routePath;
   const initializingRef = useRef(false);
   const bootedRef = useRef(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -211,10 +231,10 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
   const typingStopRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pollBusyRef = useRef(false);
 
-  const visible = cfg.enabled && isChatVisibleOnPath(pathname, cfg);
+  const visible = cfg.enabled && (isEmbed ? true : isChatVisibleOnPath(routePath, cfg));
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
-  const isApp = pathname === "/app" || pathname.startsWith("/app/");
+  const isApp = !isEmbed && (routePath === "/app" || routePath.startsWith("/app/"));
   const rtl = isRtlLanguage(lang);
 
   const t = useCallback(
@@ -228,17 +248,18 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
 
   // ── Initial language, visitor id, visit id ────────────────────────────────────────────
   useEffect(() => {
-    const storedVisitor = readStore(window.localStorage, STORE_VISITOR);
+    const storedVisitor = readStore(window.localStorage, kVisitor);
     const vid = storedVisitor || uuid();
-    if (!storedVisitor) writeStore(window.localStorage, STORE_VISITOR, vid);
+    if (!storedVisitor) writeStore(window.localStorage, kVisitor, vid);
     setVisitorId(vid);
-    const storedLang = readStore(window.localStorage, STORE_LANG);
+    const storedLang = readStore(window.localStorage, kLang);
     const initialLang = storedLang ? normalizeChatLanguage(storedLang) : normalizeChatLanguage(navigator.language || "en");
     setLang(initialLang);
     langRef.current = initialLang;
     setVisitor((v) => ({ ...v, id: vid, language: initialLang }));
-    const storedVisit = readStore(window.sessionStorage, SESSION_VISIT);
+    const storedVisit = readStore(window.sessionStorage, kVisit);
     if (storedVisit) setVisitId(storedVisit);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ── UI micro-copy translation (cached locally per language) ───────────────────────────
@@ -287,7 +308,7 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
   // ── Session bootstrap ─────────────────────────────────────────────────────────────────
   const initChat = useCallback(async () => {
     if (initializingRef.current) return;
-    const vid = visitorRef.current.id || readStore(window.localStorage, STORE_VISITOR);
+    const vid = visitorRef.current.id || readStore(window.localStorage, kVisitor);
     if (!vid) return;
     initializingRef.current = true;
     setInitError("");
@@ -298,10 +319,11 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
         cache: "no-store",
         body: JSON.stringify({
           visitorId: vid,
-          visitId: readStore(window.sessionStorage, SESSION_VISIT),
+          visitId: readStore(window.sessionStorage, kVisit),
+          siteKey: siteKey || undefined,
           page: pathRef.current,
-          title: document.title,
-          referrer: document.referrer,
+          title: isEmbed ? embedTitleRef.current : document.title,
+          referrer: isEmbed ? embedReferrerRef.current : document.referrer,
           language: langRef.current,
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
           screen: `${window.screen.width}x${window.screen.height}`,
@@ -309,9 +331,9 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "session");
-      writeStore(window.localStorage, STORE_VISITOR, data.visitor.id);
-      writeStore(window.sessionStorage, SESSION_VISIT, data.visitId);
-      writeStore(window.localStorage, STORE_LANG, data.visitor.language || langRef.current);
+      writeStore(window.localStorage, kVisitor, data.visitor.id);
+      writeStore(window.sessionStorage, kVisit, data.visitId);
+      writeStore(window.localStorage, kLang, data.visitor.language || langRef.current);
       setVisitId(data.visitId);
       const bootLang = normalizeChatLanguage(data.visitor.language || langRef.current);
       setLang(bootLang);
@@ -337,6 +359,7 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
     } finally {
       initializingRef.current = false;
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -356,20 +379,21 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           visitorId: vid,
-          visitId: readStore(window.sessionStorage, SESSION_VISIT),
+          visitId: readStore(window.sessionStorage, kVisit),
           page,
-          title: document.title,
+          title: isEmbed ? embedTitleRef.current : document.title,
         }),
       }).catch(() => {});
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
 
   useEffect(() => {
     if (!ready || !visible) return;
-    const timer = setTimeout(() => sendTrack(pathname), 320);
+    const timer = setTimeout(() => sendTrack(routePath), 320);
     return () => clearTimeout(timer);
-  }, [pathname, ready, visible, sendTrack]);
+  }, [routePath, ready, visible, sendTrack]);
 
   useEffect(() => {
     if (!ready || !visible) return;
@@ -380,7 +404,7 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
       fetch("/api/chat/widget/heartbeat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ visitorId: vid, visitId: readStore(window.sessionStorage, SESSION_VISIT) }),
+        body: JSON.stringify({ visitorId: vid, visitId: readStore(window.sessionStorage, kVisit) }),
       }).catch(() => {});
     };
     const id = setInterval(beat, 12_000);
@@ -502,6 +526,43 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
     setEmojiOpen(false);
     if (typingStopRef.current) clearTimeout(typingStopRef.current);
   }, []);
+
+  // ── Embedded mode: keep the loader script on the host website in sync ────────────────────
+  useEffect(() => {
+    if (!isEmbed) return;
+    try {
+      window.parent?.postMessage(
+        {
+          source: "recoverly-chat",
+          type: "state",
+          open,
+          position: cfg.position,
+          launcherText: cfg.showLauncherText,
+          unread,
+        },
+        "*",
+      );
+    } catch {
+      /* ignore */
+    }
+  }, [isEmbed, open, cfg.position, cfg.showLauncherText, unread]);
+
+  useEffect(() => {
+    if (!isEmbed) return;
+    const onHostMessage = (event: MessageEvent) => {
+      const data = event.data as { source?: string; type?: string; page?: string; title?: string } | null;
+      if (!data || data.source !== "recoverly-chat-host") return;
+      if (data.type === "open") openChat();
+      else if (data.type === "close") closeChat();
+      else if (data.type === "navigate") {
+        if (typeof data.title === "string") embedTitleRef.current = data.title.slice(0, 200);
+        const nextPage = typeof data.page === "string" && data.page ? data.page.slice(0, 500) : "/";
+        setEmbedPage((prev) => (prev === nextPage ? prev : nextPage));
+      }
+    };
+    window.addEventListener("message", onHostMessage);
+    return () => window.removeEventListener("message", onHostMessage);
+  }, [isEmbed, openChat, closeChat]);
 
   // ── Sending ───────────────────────────────────────────────────────────────────────────
   const notifyVisitorTyping = useCallback((typing: boolean) => {
@@ -648,7 +709,7 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
     if (next === langRef.current) return;
     setLang(next);
     langRef.current = next;
-    writeStore(window.localStorage, STORE_LANG, next);
+    writeStore(window.localStorage, kLang, next);
     setVisitor((v) => ({ ...v, language: next }));
     const c = convRef.current;
     const vid = visitorRef.current.id;
@@ -710,14 +771,15 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
     return LANGUAGES.filter((l) => l.native.toLowerCase().includes(q) || l.name.toLowerCase().includes(q) || l.code.toLowerCase().includes(q));
   }, [langQuery]);
 
-  // Unread/title indicator while the widget is closed.
+  // Unread/title indicator while the widget is closed (built-in pages only — inside an embed
+  // iframe the host page title belongs to the connected website).
   useEffect(() => {
-    if (typeof document === "undefined") return;
+    if (isEmbed || typeof document === "undefined") return;
     if (!open && unread > 0) document.title = `(${unread}) ${document.title.replace(/^\(\d+\)\s*/, "")}`;
     return () => {
       document.title = document.title.replace(/^\(\d+\)\s*/, "");
     };
-  }, [open, unread]);
+  }, [open, unread, isEmbed]);
 
   if (!visible) return null;
 
@@ -761,7 +823,7 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
       dir={rtl ? "rtl" : "ltr"}
       lang={lang}
       style={vars}
-      className="rcw-root pointer-events-none fixed inset-0 z-[85] font-sans"
+      className={`rcw-root ${isEmbed ? "rcw-embed" : ""} pointer-events-none fixed inset-0 z-[85] font-sans`}
     >
       {/* Panel */}
       {open ? (
@@ -1151,13 +1213,13 @@ export function LiveChatWidget({ config }: { config: ChatWidgetBoot }) {
 
       {/* Launcher */}
       {!open ? (
-        <div className={`pointer-events-none fixed ${positionClass} ${launcherBottom} z-[86] flex flex-col items-end gap-2`}>
+        <div className={`rcw-launcher-host pointer-events-none fixed ${positionClass} ${launcherBottom} z-[86] flex flex-col items-end gap-2`}>
           <div className="pointer-events-auto flex items-center gap-2">
             {cfg.showLauncherText ? (
               <button
                 type="button"
                 onClick={openChat}
-                className="hidden items-center gap-2 rounded-full border border-white/10 bg-[#061a15]/95 px-4 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_16px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-xl transition hover:border-[var(--rc-accent)]/40 sm:flex"
+                className={`${isEmbed ? "flex" : "hidden sm:flex"} items-center gap-2 rounded-full border border-white/10 bg-[#061a15]/95 px-4 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_16px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-xl transition hover:border-[var(--rc-accent)]/40`}
               >
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--rc-accent)] opacity-60" />

@@ -1260,3 +1260,21 @@ html.light .home-card:hover {
   overflow: hidden;
   overscroll-behavior: none;
 }
+
+/* ── Embeddable widget (iframe on connected websites) ───────────────────────── */
+.rcw-embed .rcw-panel {
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  border-radius: 22px;
+}
+.rcw-embed .rcw-launcher-host {
+  left: auto !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  align-items: flex-end !important;
+}

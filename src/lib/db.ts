@@ -929,11 +929,27 @@ async function initSchema(): Promise<void> {
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       );
+
+      CREATE TABLE IF NOT EXISTS chat_sites (
+        id SERIAL PRIMARY KEY,
+        name TEXT NOT NULL DEFAULT '',
+        domain TEXT NOT NULL DEFAULT '',
+        site_key TEXT UNIQUE NOT NULL,
+        status TEXT NOT NULL DEFAULT 'active',
+        created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_chat_sites_domain ON chat_sites(domain);
     `);
 
     // Forward-compatible column additions for existing deployments.
     await client.query("ALTER TABLE chat_conversations ADD COLUMN IF NOT EXISTS agent_typing_until TIMESTAMPTZ");
     await client.query("ALTER TABLE chat_conversations ADD COLUMN IF NOT EXISTS agent_typing_id INTEGER");
+    await client.query("ALTER TABLE chat_visitors ADD COLUMN IF NOT EXISTS site_id INTEGER REFERENCES chat_sites(id) ON DELETE SET NULL");
+    await client.query("ALTER TABLE chat_conversations ADD COLUMN IF NOT EXISTS site_id INTEGER REFERENCES chat_sites(id) ON DELETE SET NULL");
+    await client.query("CREATE INDEX IF NOT EXISTS idx_chat_visitors_site ON chat_visitors(site_id)");
+    await client.query("CREATE INDEX IF NOT EXISTS idx_chat_conversations_site ON chat_conversations(site_id)");
     await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'active'");
     await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS bonus_balance NUMERIC(16,2) NOT NULL DEFAULT 0");
     await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS referral_level INTEGER NOT NULL DEFAULT 0");

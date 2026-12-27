@@ -2,10 +2,12 @@ import Link from "next/link";
 import {
   Activity,
   ArrowDownToLine,
+  ArrowRight,
   ArrowUpFromLine,
   BarChart3,
   CreditCard,
   FileText,
+  Globe2,
   Hash,
   TrendingUp,
   Users,
@@ -518,8 +520,41 @@ export default async function AdminPage() {
     { name: "Forex", tag: "Demo", value: 0, color: "#64748b", tagColor: "#64748b" },
   ];
 
+  const siteCount = await sql<{ count: number }>("SELECT COUNT(*)::int AS count FROM chat_sites")
+    .then((r) => r.rows[0]?.count ?? 0)
+    .catch(() => 0);
+
   return (
     <div className="space-y-4 sm:space-y-5">
+      {/* Live chat onboarding: connect a website and copy the widget code */}
+      <AdmCard className="!p-4 sm:!p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-300">
+              <Globe2 className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[13.5px] font-bold text-white">
+                {siteCount === 0
+                  ? "Connect your website to put live chat on it"
+                  : `Live chat widget is connected to ${siteCount} website${siteCount === 1 ? "" : "s"}`}
+              </p>
+              <p className="mt-0.5 max-w-2xl text-[11.5px] leading-relaxed text-slate-400">
+                {siteCount === 0
+                  ? "Add your company website, copy the one-line widget code and paste it before the closing </head> tag — the AI chat widget then starts displaying and running on that website automatically."
+                  : "Add more websites, copy widget code, pause or remove connections, and open the live inbox."}
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/admin/live-chat?tab=sites"
+            className="flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-400/15 px-3.5 text-[11.5px] font-bold text-emerald-200 transition hover:bg-emerald-400/25"
+          >
+            {siteCount === 0 ? "Connect website" : "Manage websites"} <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </AdmCard>
+
       {/* Users + System equity + Investments */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-3 xl:gap-5">
         <AdmCard>

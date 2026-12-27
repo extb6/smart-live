@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 /**
@@ -7,10 +8,14 @@ import { useEffect, useState } from "react";
  * from Admin → General settings, then fades away and unmounts.
  */
 export function Preloader({ enabled = true, favicon = "/icon.png" }: { enabled?: boolean; favicon?: string }) {
-  const [state, setState] = useState<"loading" | "hiding" | "done">(enabled ? "loading" : "done");
+  const pathname = usePathname() || "/";
+  // The embeddable widget document is loaded in an iframe on external websites — no preloader there.
+  const skip = pathname.startsWith("/embed");
+  const active = enabled && !skip;
+  const [state, setState] = useState<"loading" | "hiding" | "done">(active ? "loading" : "done");
 
   useEffect(() => {
-    if (!enabled) {
+    if (!active) {
       setState("done");
       return;
     }
@@ -41,9 +46,9 @@ export function Preloader({ enabled = true, favicon = "/icon.png" }: { enabled?:
       if (doneTimer) clearTimeout(doneTimer);
       clearTimeout(cap);
     };
-  }, [enabled]);
+  }, [active]);
 
-  if (!enabled || state === "done") return null;
+  if (!active || state === "done") return null;
 
   return (
     <div className="vx-preloader" data-state={state} aria-hidden="true">

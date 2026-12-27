@@ -72,6 +72,7 @@ A modern **Next.js 15 (App Router) + TypeScript + Neon Postgres** crypto trading
 
 ### Live chat — AI assistant + human agents
 - **Visitor widget** on the public site and user dashboard — AI assistant grounded in a 56-article public knowledge base plus live platform data (fees, limits, plans, bots, staking, mining, payment methods, referrals), 80+ languages with automatic translation, quick replies, human handoff, email capture and typing indicators. It never mentions admin tools or staff-only screens.
+- **Connect any website in one line** — first-run starts at `/admin/setup`; in **Admin → Live Chat → Connect Website** add a company website, copy the generated `<script>` tag and paste it before `</head>`. The widget then loads and runs automatically on that website, with visitors and chats tracked per connected site.
 - **Agent workspace** (`/agent`) — installable WhatsApp-style PWA with conversation queue, live visitor insights (location, device, page journey, time on site), internal notes, canned replies, AI reply assistant, presence toggle and real-time alerts.
 - **Admin console** (`/admin/live-chat`) — live inbox with takeover/reassign, agent account CRUD + presence/activity, widget & AI settings with live preview, page display rules, and knowledge base management.
 - **Background push** — Web Push (VAPID) to installed apps and browsers plus periodic background sync, sound and desktop notifications.
@@ -141,6 +142,17 @@ The live chat stack lives in `src/lib/chat/` (server logic), `src/components/cha
 - Handoff: visitors can ask for a human at any time, and repeated unanswered questions trigger an automatic handoff after `autoHandoffAfter` (1–6) fallbacks. The chat moves to the agent waiting queue and agents are alerted.
 - Internal notes, staff names and admin tooling are never returned to the widget; AI replies are sanitised so links only point to internal `/paths` or `mailto:`.
 
+### Connecting a website (one-line embed)
+1. **First run** — on a fresh install the home page redirects to `/admin/setup` (one-time, locks itself once an admin exists). After creating the admin account and signing in, the console opens on **Live Chat → Connect Website**.
+2. **Connect** — enter a website name and address (e.g. `Acme Store`, `https://www.acme.com`). The domain is normalised and the site gets its own public key (`rc_live_…`).
+3. **Copy the code** — the card shows the snippet to paste before the closing `</head>` tag on the company website:
+   ```html
+   <script src="https://YOUR-CHAT-HOST/embed.js" data-site="rc_live_…" async></script>
+   ```
+4. **It runs automatically** — no other code is needed. `public/embed.js` (served at `/embed.js`) injects a small transparent iframe that loads `/embed/<siteKey>` (`src/app/embed/[key]/page.tsx` + `src/components/chat/EmbedChat.tsx`), which reuses the full visitor widget in embed mode: launcher bubble → panel, AI replies, translation, handoff, email capture, page tracking and quick replies. The iframe resizes itself via `postMessage` (launcher ↔ 404×680 panel, full-width on mobile), is transparent over any website design, and follows SPA navigations (`pushState`/`popstate`) so page journeys stay accurate. Host pages can call `RecoverlyChat.open()`, `.close()` or `.toggle()`.
+5. **Per-site control** — each connected website can be paused (the loader removes the iframe immediately) or removed. Visitors and conversations store `site_id`, so the agent workspace shows the connected website name in the thread header and visitor insights, and the admin list shows live visitors and chat counts per site. An unknown or paused key renders nothing. The widget uses the global appearance/AI/knowledge settings and never appears on the admin console, agent workspace or embed routes themselves.
+6. **Where it works** — any HTML site, WordPress (theme `header.php` or a header/footer plugin), Shopify (`theme.liquid`), Wix/Webflow custom code, React/Next.js (`<head>`), etc. Installation hints are shown in the admin tab.
+
 ### Agent workspace (`/agent`)
 - Sign in at `/login` with an agent or admin account — agents are redirected to `/agent` (and away from `/user`/admin pages). The workspace is a client app (`src/components/chat/AgentApp.tsx`) backed by `/api/chat/agent/*`.
 - **Chats** tab: queue sorted waiting → assigned → AI, filters (All / Waiting / Mine / Unassigned / AI / Resolved), search, unread badges, typing and online indicators. Open a chat to read the full history with original text alongside translations, claim/take over, reply (auto-translated to the visitor), add internal notes, insert canned replies, use the **AI Reply Assistant** (suggest / improve draft / clarity check / translate), return to AI, send to the waiting queue, resolve/reopen, and assign to another agent (admins).
@@ -156,6 +168,7 @@ The live chat stack lives in `src/lib/chat/` (server logic), `src/components/cha
 
 ### Admin console (`/admin/live-chat`)
 - **Inbox & Monitor** — the same agent workspace embedded for admins, including team presence, alerts, takeover, reassign and internal notes. It keeps polling while you use the other tabs.
+- **Connect Website** — add/manage connected websites, copy each site's embed code, pause/activate, edit or remove a site, and follow install instructions with live visitor/chat counts per site (see “Connecting a website” above).
 - **Team & Agents** — create agent or admin accounts (name, username, email, temporary password, role), edit, suspend/activate (signs the agent out of all devices and removes push subscriptions), delete agents (open chats return to the waiting queue), and review the team activity log.
 - **Widget & AI** — widget name, tagline, company name, launcher text/position, accent colours, icon, welcome/greeting/offline messages, AI name/role/avatar/tone/model, auto-handoff threshold, quick replies, typing toggles, team alert switches and push master switch, with a live widget preview.
 - **Pages & Display** — enable/disable the widget, public site and user dashboard switches, display mode, per-page checkboxes for public and dashboard routes, and custom path rules.
@@ -206,8 +219,9 @@ src/
     admin/                   # Admin panel: overview, trading, markets, settings
       (dashboard)/live-chat/ # Live chat admin console (inbox, team, widget, pages, knowledge)
     agent/                   # Agent workspace (WhatsApp-style PWA, requires agent/admin role)
+    embed/[key]/             # Public embeddable widget document (loaded in the iframe on connected websites)
     actions/                 # Server Actions (auth, bots, wallet, trade, profile, admin)
-    api/chat/                # Live chat APIs: widget/*, agent/*, admin/*, push/*
+    api/chat/                # Live chat APIs: widget/*, agent/*, admin/* (incl. sites), push/*
     api/markets/             # Live quote feed
     api/markets/history/     # Chart history per symbol/range
     api/health/              # GET /api/health — DB connectivity check
@@ -215,8 +229,9 @@ src/
   components/                # Site, app, markets, features and admin UI components
     chat/                    # LiveChatWidget, AgentApp, AgentThread, AgentVisitorPanel, AgentAiAssist, admin/* tabs
   public/agent-sw.js         # Service worker for push notifications, background pulse and deep links
+  public/embed.js            # One-line loader script for connected websites (creates/resizes the chat iframe)
   lib/
-    chat/                    # Live chat: service, agent-service, admin-service, ai, assist, knowledge-base, facts, translate, events, settings, pages
+    chat/                    # Live chat: service, agent-service, admin-service, sites, ai, assist, knowledge-base, facts, translate, events, settings, pages
     db.ts                    # Neon/pg pool, schema bootstrap + seed
     auth.ts                  # JWT sessions, bcrypt, route guards
     profit.ts                # Daily accrual engine
